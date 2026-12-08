@@ -252,7 +252,7 @@ window.TEC = [
  d:'Para pivotes, goteo, aspersión y bombeo abierto. Ayuda a reducir el desperdicio.',
  b:['App Android con Wi-Fi, inicio de sesión seguro y gestión de recetas.','Caudalímetro magnético AgXcel y módulo controlador de motor eléctrico.','Variador de frecuencia y bomba de desplazamiento positivo, sin vibración ni pulsaciones.','Monitoreo de presión y registro de operación.'],
  sp:[['Alimentación','120, 240 o 480 V, o 12 V'],['Línea de inyección','1/2"'],['Caudal','Configurable a la medida'],['Seguridad','Paro de emergencia'],['Gabinete','Resistente a la intemperie']],
- img:true, pdf:[['GX20 IRR','fichas/agxcel-gx20-irr.pdf'],['Folleto GX20','fichas/agxcel-gx20-flyer.pdf']]},
+ img:true, pdf:[['GX20 IRR','fichas/agxcel-gx20-irr.pdf'],['Folleto GX20','fichas/agxcel-gx20-flyer.pdf'],['Catálogo AgXcel 2018/2019','fichas/agxcel-catalogo.pdf']]},
 {s:'murphy-ranch', l:5, m:'Murphy y Ranch Systems', n:'Monitoreo y control de motores de riego', t:'PowerCore TEC-10 y nodo RS130',
  q:'Proteger el motor diésel de riego y controlarlo desde el celular.',
  d:'El controlador Murphy vigila los parámetros críticos y actúa ante condiciones anormales; la telemetría de Ranch Systems lleva los datos a la nube.',
