@@ -177,10 +177,47 @@ a{color:inherit}
 .chips button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
 .chips em{font-style:normal;opacity:.7;margin-left:6px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
-.card{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:0;display:flex;flex-direction:column;text-align:left;font:inherit;color:inherit;cursor:pointer;overflow:hidden;transition:transform .25s,box-shadow .25s,border-color .25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(20,30,10,.14);border-color:var(--green)}
+.card .im{position:relative;aspect-ratio:4/3;background:#e2e6d7;display:grid;place-items:center;overflow:hidden}
+.card .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:transform .5s}
+.card:hover .im img{transform:scale(1.04)}
+.card .im b,.fx .im b{font:800 clamp(22px,2.4vw,30px)/1.1 Urbanist,sans-serif;color:#3d4a28;text-align:center;padding:16px}
+.card .tx{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
 .card small{font-size:13px;font-weight:600;color:var(--green)}
 .card h3{font-size:19px}
-.card p{font-size:15px;color:var(--soft)}
+.card p{font-size:15px;color:var(--soft);margin:0}
+.card .go{margin-top:auto;padding-top:8px;font-size:14px;font-weight:700;color:var(--green)}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card .tx{padding:10px 12px 12px;gap:3px}.card h3{font-size:15px;line-height:1.25}.card p{display:none}.card small{font-size:12px}.card .go{font-size:13px}.chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1*max(5vw,16px));padding-inline:max(5vw,16px);scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chips button{flex:none}}
+/* ficha flotante */
+html.modal{overflow:hidden}
+.fx{width:min(880px,calc(100vw - 32px));max-height:calc(100dvh - 48px);padding:0;border:0;border-radius:22px;background:var(--bg);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.35);overflow:hidden}
+.fx::backdrop{background:rgba(16,22,8,.62);backdrop-filter:blur(3px)}
+.fx[open]{display:flex;flex-direction:column;animation:fxin .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes fxin{from{opacity:0;transform:translateY(18px) scale(.98)}}
+.fx .bd{overflow-y:auto;padding:clamp(20px,3.5vw,36px);overscroll-behavior:contain}
+.fx .hd{display:flex;gap:16px;align-items:flex-start;justify-content:space-between;margin-bottom:18px}
+.fx .kick{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);font-weight:600}
+.fx h2{font-size:clamp(24px,3vw,32px);margin:4px 0 0}
+.fx .sub{color:var(--soft);margin:2px 0 0}
+.fx .x{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:22px;line-height:1;cursor:pointer}
+.fx .im{background:#e2e6d7;border-radius:16px;display:grid;place-items:center;min-height:200px;margin-bottom:22px}
+.fx .im img{display:block;max-width:100%;max-height:min(360px,42vh);object-fit:contain;border-radius:16px}
+.fx h3{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin:22px 0 10px;font-family:Figtree,sans-serif;font-weight:700}
+.fx .q{font-weight:700;font-size:18px;margin:0 0 6px}
+.fx .d{margin:0;color:var(--soft)}
+.fx ul{margin:12px 0 0;padding-left:20px;display:grid;gap:6px}
+.fx li::marker{color:var(--green)}
+.fx dl{display:grid;grid-template-columns:minmax(120px,.38fr) 1fr;margin:0;border-top:1px solid var(--line)}
+.fx dt,.fx dd{padding:10px 0;border-bottom:1px solid var(--line);margin:0}
+.fx dt{color:var(--soft);padding-right:16px}
+.fx dd{font-weight:600}
+.fx .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.fx .acts .btn{flex:1 1 200px;justify-content:center}
+.btn.wa{background:#1fa855;color:#fff}
+.btn.line{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+@media(max-width:640px){.fx{width:100vw;max-width:100vw;max-height:100dvh;height:100dvh;border-radius:0;margin:0}.fx dl{grid-template-columns:1fr}.fx dt{border-bottom:0;padding-bottom:0}.fx dd{padding-top:2px}}
+@media(prefers-reduced-motion:reduce){.fx[open]{animation:none}.card,.card .im img{transition:none}}
 .brands{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:30px;padding-top:24px;border-top:1px solid var(--line);font:700 18px Urbanist,sans-serif;color:var(--soft)}
 .note{font-size:14px;color:var(--soft);margin-top:14px}
 /* services + route */
@@ -345,13 +382,17 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 
 <section class="band cat" id="tecnologia">
   <div class="wrap">
-    <div class="head rv"><div><h2>Tecnología de marcas líderes</h2><p class="lede">Equipos y software con ficha técnica, instalación y soporte postventa. Filtre por lo que necesita.</p></div></div>
+    <div class="head rv"><div><h2>Tecnología de marcas líderes</h2><p class="lede">Equipos y software con ficha técnica, instalación y soporte postventa. Toque cualquier equipo para ver su ficha.</p></div></div>
     <div class="chips" id="chips" role="group" aria-label="Filtrar tecnologías"></div>
     <div class="grid" id="grid" aria-live="polite"></div>
     <p class="note" id="count"></p>
-    <div class="brands" aria-label="Marcas">Topcon<span>Ag Leader</span><span>Falker</span><span>Ditch Assist</span><span>Cerea GPS</span><span>Yeomans</span><span>AgXcel</span><span>Maher</span><span>Canamek</span><span>Allynav</span><span>Traube</span><span>Los Antonios</span></div>
+    <div class="brands" id="brands" aria-label="Marcas"></div>
   </div>
 </section>
+
+<dialog class="fx" id="ficha" aria-labelledby="fxTitle">
+  <div class="bd" id="fxBody"></div>
+</dialog>
 
 <section class="band" id="servicios">
   <div class="wrap svc">
@@ -464,6 +505,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 
 <a class="float wa" href="https://wa.me/18494046353?text=Hola%20RICEDO%2C%20quisiera%20informaci%C3%B3n." aria-label="Escríbanos por WhatsApp"><svg><use href="#wa"/></svg></a>
 
+<script src="data/tecnologias.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -494,46 +536,58 @@ const sols=[
 ['fact','Factibilidad de proyectos','Antes de invertir, sepa si el proyecto funciona.',['Factibilidad técnica y ambiental','Evaluación financiera y de riesgos','Planificación de nuevas fincas'],'Factibilidad de proyectos']];
 $('#sols').innerHTML=sols.map(([ic,t,p,l,v])=>`<article class="sol rv"><div class="ph"><img src="img/${solPh[ic][0]}-md.jpg" style="object-position:50% ${solPh[ic][1]}%" alt="" loading="lazy"></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icon[ic]}</svg><h3>${t}</h3><p>${p}</p><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul><button type="button" data-int="${v}">Consultar esta solución →</button></article>`).join('');
 
-/* ---------- catalogue ---------- */
-const cats={all:'Todas',niv:'Nivelación y drenaje',lab:'Labranza y siembra',gui:'Guiado y pulverización',sue:'Diagnóstico de suelos',cli:'Riego y clima',soft:'Software'};
-const tech=[
-['Topcon','niv','Nivelación de suelos 3D GNSS','Nivelación por satélite para gestionar el agua del lote (landforming).'],
-['Topcon','niv','AgForm-3D','Topografía y diseño de nivelación de suelos.'],
-['Ditch Assist','niv','Ditch Assist','Control de pendiente GPS-RTK para nivelación, zanjas, terrazas y entubado.'],
-['Canamek','niv','Nivelación láser','Controla la niveladora del tractor para dejar una pendiente uniforme.'],
-['Agrotécnica Los Antonios','niv','Traíllas hidráulicas TH','Traíllas de empuje de 200 a 420 HP para movimiento de tierra.'],
-['Agrotécnica Los Antonios','niv','Refinadoras cuello cisne','Acabado láser de precisión para tractores de 100 a 220 HP.'],
-['Yeomans','lab','Arados Keyline','Descompactan el subsuelo sin invertirlo; regeneran suelos y pasturas.'],
-['Traube Engineering','lab','Sembradoras de caña','Siembra de caña en 1, 2 o 3 surcos con fertilización en una pasada.'],
-['Topcon','gui','Guiado automático GNSS RTK','Piloto automático de alta precisión para tractores.'],
-['Ag Leader','gui','SteerCommand Z2','Dirección automática integrada al vehículo.'],
-['Cerea GPS','gui','Guiado para resiembra de caña','Reproduce los surcos originales al resembrar, sin perder área.'],
-['Cerea GPS','gui','Tráfico controlado','Confina la maquinaria a carriles fijos y reduce la compactación.'],
-['Allynav','gui','Receptor GNSS RTK R26','Receptor base o rover para topografía y agricultura de precisión.'],
-['Topcon','gui','NORAC','Control automático de altura del brazo pulverizador.'],
-['Ag Leader','gui','DirectCommand','Pulverización de tasa variable para líquidos y sólidos.'],
-['AgXcel','gui','GX5 Todo en uno','Aplicación de grandes volúmenes de fertilizante líquido con control de tasa.'],
-['Falker','sue','PenetroLOG','Medidor digital portátil de compactación del suelo.'],
-['Falker','sue','ClorofiLOG','Índice de clorofila en la hoja, sin dañar la planta.'],
-['Falker','sue','Terram','Conductividad eléctrica para mapear la variabilidad del suelo.'],
-['Falker','sue','SoloDrill','Muestreador hidráulico de suelo montado en vehículo.'],
-['Maher Electrónica','cli','Estación meteorológica','Lluvia, viento, temperatura, humedad y radiación para decidir el riego.'],
-['Maher Electrónica','cli','Ciclón, programador de riego','Válvulas, fertirriego y filtros controlados desde el celular.'],
-['Falker','cli','HidroFarm','Humedad del suelo al instante para regar lo justo.'],
-['AgXcel','cli','GX20 IRR Fertirrigación','Inyección de fertilizante en goteo y pivote, con tasa variable.'],
-['Topcon','soft','TAP Fields','Plataforma para gestionar y visualizar los datos de la finca.'],
-['Ag Leader','soft','SMS Software','Análisis de datos agrícolas y mapas de prescripción.'],
-['Falker','soft','FalkerMap','SIG en línea para mapas de fertilidad y tasa variable.'],
-['AgriCien','soft','YieldRadar','Monitoreo satelital de la finca: vigor, alertas y reportes.']];
+/* ---------- catalogue (datos en data/tecnologias.js) ---------- */
+const TEC=window.TEC||[],LIN=window.LINEAS||[],WA='18494046353';
+const linName=id=>(LIN.find(x=>x.id===id)||{}).n||'';
+const waLink=t=>`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
+const pic=(t,cls)=>t.img?`<img src="img/tec/${t.s}.jpg" alt="${esc(t.m+' '+t.n)}"${cls?` class="${cls}"`:''} loading="lazy">`:`<b>${esc(t.m)}</b>`;
 let cur='all';
 const drawCat=()=>{
-  $('#chips').innerHTML=Object.entries(cats).map(([k,v])=>`<button type="button" data-c="${k}" aria-pressed="${k===cur}">${v}<em>${k==='all'?tech.length:tech.filter(t=>t[1]===k).length}</em></button>`).join('');
-  const list=tech.filter(t=>cur==='all'||t[1]===cur);
-  $('#grid').innerHTML=list.map(([b,c,n,d],i)=>`<article class="card" style="--i:${i}"><small>${esc(b)}</small><h3>${esc(n)}</h3><p>${esc(d)}</p></article>`).join('');
-  $('#count').textContent=`Mostrando ${list.length} de 70 tecnologías disponibles. Pregúntenos por la ficha técnica completa de cualquier equipo.`;
+  const used=LIN.filter(l=>TEC.some(t=>t.l===l.id));
+  $('#chips').innerHTML=[{id:'all',n:'Todas'},...used].map(l=>`<button type="button" data-c="${l.id}" aria-pressed="${String(l.id)===String(cur)}">${esc(l.n)}<em>${l.id==='all'?TEC.length:TEC.filter(t=>t.l===l.id).length}</em></button>`).join('');
+  const list=TEC.filter(t=>cur==='all'||t.l===+cur);
+  $('#grid').innerHTML=list.map((t,i)=>`<button type="button" class="card" data-s="${t.s}" style="--i:${i}" aria-label="Ver ficha: ${esc(t.m+' '+t.n)}"><span class="im">${pic(t)}</span><span class="tx"><small>${esc(t.m)}</small><h3>${esc(t.n)}</h3><p>${esc(t.q)}</p><span class="go">Ver ficha →</span></span></button>`).join('');
+  $('#count').textContent=`Mostrando ${list.length} de ${TEC.length} tecnologías. Toque una para ver su ficha técnica.`;
 };
 $('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.c;drawCat()});
+$('#grid').addEventListener('click',e=>{const b=e.target.closest('.card');if(b)openFicha(b.dataset.s,true)});
+$('#brands').innerHTML=[...new Set(TEC.flatMap(t=>t.m.split(/ y /)))].map(m=>`<span>${esc(m)}</span>`).join('');
 drawCat();
+
+/* ---------- ficha flotante ---------- */
+const fx=$('#ficha');let pushed=false,lastFocus=null;
+const fillFicha=t=>{
+  const pdf=t.pdf?`<a class="btn line" href="${esc(t.pdf)}" target="_blank" rel="noopener">Fuente del fabricante (PDF)</a>`:`<a class="btn line" href="${waLink(`Hola RICEDO, ¿me pueden enviar la ficha técnica de ${t.m} ${t.n}?`)}" target="_blank" rel="noopener">Solicitar ficha técnica</a>`;
+  $('#fxBody').innerHTML=`<div class="hd"><div><div class="kick">${esc(t.m)} · ${esc(linName(t.l))}</div><h2 id="fxTitle">${esc(t.n)}</h2><p class="sub">${esc(t.t)}</p></div><button type="button" class="x" data-close aria-label="Cerrar ficha">×</button></div>
+<div class="im">${t.img?`<img src="img/tec/${t.s}.jpg" alt="${esc(t.m+' '+t.n)}">`:`<b>${esc(t.m)}<br>${esc(t.n)}</b>`}</div>
+<h3>Qué resuelve</h3><p class="q">${esc(t.q)}</p><p class="d">${esc(t.d)}</p>${t.b?`<ul>${t.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+<h3>Especificaciones esenciales</h3><dl>${t.sp.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
+<div class="acts"><a class="btn wa" href="${waLink(`Hola RICEDO, quisiera cotizar: ${t.m} ${t.n}.`)}" target="_blank" rel="noopener">Cotizar por WhatsApp</a><button type="button" class="btn red" data-req="${t.s}">Enviar solicitud</button>${pdf}</div>`;
+  $('#fxBody').scrollTop=0;
+};
+function openFicha(s,push){
+  const t=TEC.find(x=>x.s===s);if(!t)return;
+  fillFicha(t);
+  if(!fx.open){lastFocus=document.activeElement;fx.showModal();document.documentElement.classList.add('modal')}
+  if(push&&location.hash!=='#ficha/'+s){history.pushState({ficha:s},'','#ficha/'+s);pushed=true}
+  fx.querySelector('.x').focus({focusVisible:false});
+}
+const closeFicha=()=>{if(fx.open)fx.close()};
+fx.addEventListener('close',()=>{
+  document.documentElement.classList.remove('modal');
+  if(location.hash.startsWith('#ficha/')){if(pushed){pushed=false;history.back()}else history.replaceState(null,'','#tecnologia')}
+  if(lastFocus&&document.contains(lastFocus))lastFocus.focus({preventScroll:true});
+});
+fx.addEventListener('click',e=>{if(e.target===fx||e.target.closest('[data-close]'))closeFicha()});
+fx.addEventListener('click',e=>{const b=e.target.closest('[data-req]');if(!b)return;
+  const t=TEC.find(x=>x.s===b.dataset.req);lastFocus=null;closeFicha();
+  $('#interes').value='Compra de un equipo específico';
+  const m=$('#mensaje');if(!m.value.trim())m.value=`Me interesa: ${t.m} ${t.n}. `;
+  setTimeout(()=>{$("#contacto").scrollIntoView();setTimeout(()=>$("#nombre").focus({preventScroll:true}),400)},250);
+});
+const fromHash=()=>{const h=decodeURIComponent(location.hash);if(h.startsWith('#ficha/'))openFicha(h.slice(7),false);else if(fx.open){pushed=false;fx.close()}};
+addEventListener('popstate',fromHash);
+fromHash();
 
 /* ---------- services ---------- */
 const svc=[['Topografía GNSS RTK','Levantamiento terrestre de precisión'],['Diseño de nivelación de suelos','Ingeniería del agua superficial'],['Diseño de fincas agrícolas','Lotes, caminos, riego y drenaje'],['Diseño de fincas ganaderas','Apartos, caminos y abrevaderos'],['Plan de pastoreo regenerativo','Pastoreo planificado'],['Muestreo de compactación','Estudio de campo, mapas y soluciones'],['Permeabilidad de suelos','Cómo se mueve el agua en su suelo'],['SIG, geografía e hidrología','Información de grandes áreas'],['LiDAR y fotogrametría con dron','De la nube de puntos al diseño'],['Capacitación en SIG y datos','Para gerentes y operadores'],['Soporte técnico postventa','Técnicos formados por el fabricante']];
