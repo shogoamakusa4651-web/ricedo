@@ -69,7 +69,7 @@ a{color:inherit}
 .mosaic img{width:100%;height:100%;object-fit:cover;display:block;animation:kb 22s ease-in-out infinite alternate}
 .mosaic .m2 img{animation-delay:-6s}.mosaic .m3 img{animation-delay:-12s}
 .mosaic figcaption{position:absolute;left:12px;bottom:12px;padding:6px 12px;border-radius:999px;background:rgba(6,28,62,.72);font-size:13px;font-weight:600}
-@keyframes kb{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.08) translate(-1.5%,-1.5%)}}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.08)}}
 @keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 .hero .txt>*{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
 .hero .txt>:nth-child(2){animation-delay:.12s}.hero .txt>:nth-child(3){animation-delay:.24s}.hero .txt>:nth-child(4){animation-delay:.36s}
@@ -89,8 +89,8 @@ a{color:inherit}
 .track figcaption{position:absolute;inset:auto 0 0 0;padding:40px 16px 14px;background:linear-gradient(transparent,rgba(4,20,44,.85));color:#fff;font-size:15px;font-weight:600}
 @keyframes slide{to{transform:translateX(calc(-50% - 8px))}}
 /* solution photos */
-.sol .ph{margin:-26px -26px 4px;height:170px;overflow:hidden;border-radius:22px 22px 0 0}
-.sol .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 78%;display:block;transition:transform .7s}
+.sol .ph{margin:-26px -26px 4px;aspect-ratio:4/3;overflow:hidden;border-radius:22px 22px 0 0;background:#0a2e63}
+.sol .ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s}
 .sol{transition:transform .3s,box-shadow .3s}
 .sol:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(11,61,130,.14)}
 .sol:hover .ph img{transform:scale(1.07)}
@@ -253,9 +253,9 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
       <div class="ally"><i aria-hidden="true"><b class="cr"></b><b class="do"></b></i>Distribuidor autorizado de AgriCien en República Dominicana</div>
     </div>
     <div class="mosaic">
-      <figure class="m1"><img src="img/arroz-montana-md.jpg" srcset="img/arroz-montana-md.jpg 826w, img/arroz-montana-lg.jpg 1500w" sizes="(max-width:860px) 60vw, 34vw" alt="Surcos de arroz maduro con la cordillera al fondo" fetchpriority="high"><figcaption>Arroz listo para cosecha</figcaption></figure>
-      <figure class="m2"><img src="img/tractor-niveladora-md.jpg" srcset="img/tractor-niveladora-md.jpg 826w, img/tractor-niveladora-lg.jpg 1500w" sizes="(max-width:860px) 40vw, 22vw" alt="Tractor con niveladora en un lote recién preparado"><figcaption>Nivelación de suelos</figcaption></figure>
-      <figure class="m3"><img src="img/dron-md.jpg" srcset="img/dron-md.jpg 826w, img/dron-lg.jpg 1500w" sizes="(max-width:860px) 40vw, 22vw" alt="Dron agrícola frente a un arrozal verde"><figcaption>Monitoreo con dron</figcaption></figure>
+      <figure class="m1"><img style="object-position:50% 55%" src="img/arroz-montana-md.jpg" srcset="img/arroz-montana-md.jpg 826w, img/arroz-montana-lg.jpg 1500w" sizes="(max-width:860px) 60vw, 34vw" alt="Surcos de arroz maduro con la cordillera al fondo" fetchpriority="high"><figcaption>Arroz listo para cosecha</figcaption></figure>
+      <figure class="m2"><img style="object-position:50% 64%" src="img/tractor-niveladora-md.jpg" srcset="img/tractor-niveladora-md.jpg 826w, img/tractor-niveladora-lg.jpg 1500w" sizes="(max-width:860px) 40vw, 22vw" alt="Tractor con niveladora en un lote recién preparado"><figcaption>Nivelación de suelos</figcaption></figure>
+      <figure class="m3"><img style="object-position:50% 84%" src="img/dron-md.jpg" srcset="img/dron-md.jpg 826w, img/dron-lg.jpg 1500w" sizes="(max-width:860px) 40vw, 22vw" alt="Dron agrícola frente a un arrozal verde"><figcaption>Monitoreo con dron</figcaption></figure>
     </div>
   </div>
 </section>
@@ -416,7 +416,8 @@ auto:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/><path d="M
 gan:'<path d="M3 20c3-6 6-9 9-9s6 3 9 9"/><path d="M7 20c1-4 3-6 5-6s4 2 5 6"/><path d="M12 3v5M9 5l3 3 3-3"/>',
 sig:'<path d="M3 7l6-3 6 3 6-3v13l-6 3-6-3-6 3Z"/><path d="M9 4v13M15 7v13"/>',
 fact:'<path d="M5 20V10M11 20V4M17 20v-7"/><path d="M3 20h18"/>'};
-const solPh={agua:'nivelacion-trailla',suelo:'arrozal',auto:'tractor-niveladora',gan:'arroz-montana',sig:'dron',fact:'cosecha'};
+/* foto y punto de enfoque vertical (%) para que el sujeto quede siempre dentro del recorte */
+const solPh={agua:['nivelacion-trailla',72],suelo:['arrozal',48],auto:['tractor-niveladora',64],gan:['arroz-montana',58],sig:['dron',82],fact:['cosecha',52]};
 const sols=[
 ['agua','Riego, drenaje y nivelación','Agua bien manejada: ni encharcamientos ni sequía en el lote.',['Nivelación GNSS y láser al milímetro','Drenaje superficial y subterráneo','Programación del riego con sensores y clima'],'Nivelación, riego y drenaje'],
 ['suelo','Suelos, cultivos y nutrición','Diagnóstico químico, físico y biológico para fertilizar con criterio.',['Mapas de compactación y fertilidad','Estrategia de nutrición por fenología','Regeneración biológica del suelo'],'Suelos y nutrición'],
@@ -424,7 +425,7 @@ const sols=[
 ['gan','Ganadería y pasturas','Pasto verde en época seca con diseño hidrológico de la finca.',['Líneas de Infiltración (LDI)','Pastoreo regenerativo planificado','Diseño de apartos, caminos y abrevaderos'],'Ganadería y pasturas'],
 ['sig','Inteligencia territorial','Monitoreo satelital y mapas para decidir con datos.',['YieldRadar: vigor y alertas de la finca','SIG, LiDAR y fotogrametría con dron','Verificación de garantías para banca'],'Monitoreo satelital y SIG'],
 ['fact','Factibilidad de proyectos','Antes de invertir, sepa si el proyecto funciona.',['Factibilidad técnica y ambiental','Evaluación financiera y de riesgos','Planificación de nuevas fincas'],'Factibilidad de proyectos']];
-$('#sols').innerHTML=sols.map(([ic,t,p,l,v])=>`<article class="sol rv"><div class="ph"><img src="img/${solPh[ic]}-md.jpg" alt="" loading="lazy"></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icon[ic]}</svg><h3>${t}</h3><p>${p}</p><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul><button type="button" data-int="${v}">Consultar esta solución →</button></article>`).join('');
+$('#sols').innerHTML=sols.map(([ic,t,p,l,v])=>`<article class="sol rv"><div class="ph"><img src="img/${solPh[ic][0]}-md.jpg" style="object-position:50% ${solPh[ic][1]}%" alt="" loading="lazy"></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icon[ic]}</svg><h3>${t}</h3><p>${p}</p><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul><button type="button" data-int="${v}">Consultar esta solución →</button></article>`).join('');
 
 /* ---------- catalogue ---------- */
 const cats={all:'Todas',niv:'Nivelación y drenaje',lab:'Labranza y siembra',gui:'Guiado y pulverización',sue:'Diagnóstico de suelos',cli:'Riego y clima',soft:'Software'};
