@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RICEDO Soluciones Agrícolas</title>
-<meta name="claude:search" content="Sitio web de presentación de una empresa dominicana de soluciones agrícolas de precisión, distribuidora de tecnología de nivelación GNSS, guiado automático, diagnóstico de suelos y riego. El visitante recorre soluciones, catálogo filtrable de tecnologías, servicios y resultados, y deja sus datos en un formulario de contacto. Portada con mosaico de fotos de campo (cosecha de arroz, tractor nivelador, dron), galería deslizante y animaciones suaves, en azul, rojo y verde arroz. Landing page corporativa con formulario de captación de clientes.">
+<meta name="claude:search" content="Sitio web de presentación de una empresa dominicana de soluciones agrícolas de precisión, distribuidora de tecnología de nivelación GNSS, guiado automático, diagnóstico de suelos y riego. El visitante recorre soluciones, catálogo filtrable de tecnologías, servicios y resultados, y deja sus datos en un formulario de contacto. Intro con el logo y portada a pantalla completa con fotos de campo que rotan (tractor nivelador, traíllas, dron, entrega de equipo), titular animado, galería deslizante y animaciones al desplazarse, en azul, rojo y verde arroz. Landing page corporativa con formulario de captación de clientes.">
 <meta name="description" content="RICEDO, distribuidor autorizado de AgriCien en República Dominicana: nivelación GNSS, guiado automático, diagnóstico de suelos y manejo del agua para el campo dominicano.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@600;700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE  occasion: a confident Dominican agri-tech company introducing itself to farmers and agribusiness
-   IDEA   a field report from the Cibao rice valley: real photos of RICEDO's own work, framed in Dominican blue
-   PICTURE mosaic of the client's field photos (harvest, leveling tractor, drone, paddy) with a slow Ken Burns drift
-   COLOUR  Dominican blue #0b3d82 dominant, rice green #3f8f3a support, flag red #e3242b accent, rice gold for grain
-   TYPE    Urbanist (geometric, like the logo) + Figtree
-   LAYOUT  text left on blue, photo mosaic right; on phone text, buttons, then mosaic band */
+/* VOICE  occasion: a confident Dominican agri-tech company that must impress in the first second
+   IDEA   an opening title sequence: the logo, then RICEDO's own field footage full screen, like a film trailer
+   PICTURE full-screen crossfading slideshow of the client's photos (2400px crops) with slow zoom-out, numbered progress bars
+   COLOUR  Dominican blue #0b3d82 dominant, rice green #3f8f3a support, flag red #e3242b accent, rice gold for the rotating word
+   TYPE    Urbanist 800 at poster size + Figtree
+   LAYOUT  headline bottom-left over a blue shade, slide progress and scroll cue along the bottom; same on phone with portrait crops */
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#071a36);--ink:light-dark(#0b1f3d,#eef3fb);--soft:light-dark(#4a5a70,#b4c2d8);
 --panel:light-dark(#f3f7f0,#0e2547);--line:light-dark(#dbe3d6,#203a63);
@@ -44,7 +44,11 @@ a{color:inherit}
 .logo .d{color:var(--blue2)}.logo .o{color:var(--red)}
 .logo svg{width:50px;height:24px;margin-left:1px;color:var(--ink)}
 /* nav */
-.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{position:fixed;top:0;left:0;right:0;z-index:40;background:transparent;border-bottom:1px solid transparent;transition:background .4s,border-color .4s,box-shadow .4s}
+.nav.solid{background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);border-bottom-color:var(--line);box-shadow:0 8px 30px rgba(4,22,52,.12)}
+.nav:not(.solid) .logo,.nav:not(.solid) .logo svg,.nav:not(.solid) .menu{color:#fff}
+.nav:not(.solid) .logo .d{color:#7fb2ff}
+@media(min-width:941px){.nav:not(.solid) ul a{color:#fff}.nav:not(.solid) ul a:hover{background:rgba(255,255,255,.14)}}
 .nav .wrap{display:flex;align-items:center;gap:20px;min-height:68px;padding-inline:max(5vw,16px);max-width:none}
 .nav ul{display:flex;gap:4px;list-style:none;margin:0 0 0 auto;padding:0}
 .nav ul a{display:block;padding:10px 12px;border-radius:999px;text-decoration:none;font-weight:500}
@@ -52,30 +56,79 @@ a{color:inherit}
 .menu{display:none;margin-left:auto;background:none;border:1px solid var(--line);border-radius:12px;width:46px;height:46px;color:var(--ink);cursor:pointer}
 @media(max-width:940px){.menu{display:grid;place-items:center}.nav .cta{display:none}.nav ul{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;background:var(--bg);padding:12px max(5vw,16px) 20px;border-bottom:1px solid var(--line)}.nav ul.open{display:flex}.nav ul a{padding:14px 12px;font-size:18px}}
 /* hero */
-.hero{background:radial-gradient(120% 90% at 100% 0%,#1456b3 0%,transparent 60%),var(--blue);color:#fff;overflow:hidden}
-.hwrap{max-width:1240px;margin:0 auto;padding:clamp(36px,5vw,72px) max(5vw,16px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:center}
-.hero h1{font-size:clamp(38px,5.2vw,66px);font-weight:800;max-width:15ch}
-.hero p{font-size:clamp(17px,1.5vw,19px);max-width:52ch;margin-top:20px;color:#d3e0f5}
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;overflow:hidden;background:#06244f;isolation:isolate}
+.slides{position:absolute;inset:0;z-index:-2}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease}
+.slide.on{opacity:1}
+.slide img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.1)}
+.slide.on img{animation:zoomout 9s ease-out forwards}
+@keyframes zoomout{from{transform:scale(1.12)}to{transform:scale(1)}}
+.shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(4,22,52,.8) 0%,rgba(4,22,52,.4) 42%,rgba(4,22,52,0) 70%),linear-gradient(0deg,rgba(4,22,52,.85) 0%,rgba(4,22,52,0) 45%),linear-gradient(180deg,rgba(4,22,52,.55) 0%,rgba(4,22,52,0) 22%)}
+.hin{max-width:1240px;width:100%;margin:0 auto;padding:120px max(5vw,16px) 40px}
+.hero h1{font-size:clamp(46px,7.4vw,108px);font-weight:800;line-height:.98;letter-spacing:-.035em;max-width:none}
+.ln{display:block;overflow:hidden;padding-bottom:.06em}
+.ln>span{display:inline-block;transform:translateY(110%);animation:lineup 1.1s cubic-bezier(.2,.8,.2,1) forwards}
+.ln:nth-child(1)>span{animation-delay:calc(var(--d) + .05s)}.ln:nth-child(2)>span{animation-delay:calc(var(--d) + .18s)}.ln:nth-child(3)>span{animation-delay:calc(var(--d) + .31s)}
+@keyframes lineup{to{transform:none}}
+.rot{margin-top:22px;font:700 clamp(20px,2.2vw,28px)/1.2 Urbanist,sans-serif;display:flex;flex-wrap:wrap;gap:.35em;align-items:baseline}
+.rot .win{display:inline-grid;overflow:hidden;height:1.25em;line-height:1.25em;vertical-align:bottom;clip-path:inset(0)}
+.rot b{grid-area:1/1;color:var(--gold);transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .6s;white-space:nowrap}
+.rot b.out{transform:translateY(-100%);opacity:0}.rot b.in{transform:translateY(100%);opacity:0}
+.sub{font-size:clamp(16px,1.4vw,19px);max-width:54ch;margin-top:14px;color:#d6e2f6}
 .hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.hero .ghost{color:#fff}
-.ally{display:inline-flex;align-items:center;gap:10px;margin-top:26px;padding:8px 14px 8px 8px;border-radius:999px;background:rgba(255,255,255,.12);font-size:14px;font-weight:600}
+.hero .ghost{color:#fff;backdrop-filter:blur(6px);background:rgba(255,255,255,.08)}
+.fade{opacity:0;animation:rise 1s cubic-bezier(.2,.7,.2,1) forwards}
+.f1{animation-delay:calc(var(--d) + .5s)}.f2{animation-delay:calc(var(--d) + .65s)}.f3{animation-delay:calc(var(--d) + .8s)}.f4{animation-delay:calc(var(--d) + .2s)}.f5{animation-delay:calc(var(--d) + 1s)}
+.ally{display:inline-flex;align-items:center;gap:10px;margin-bottom:22px;padding:8px 14px 8px 8px;border-radius:999px;background:rgba(255,255,255,.12);backdrop-filter:blur(8px);font-size:14px;font-weight:600}
 .ally i{display:inline-flex;gap:2px}
 .ally b{width:22px;height:15px;border-radius:3px;display:block;box-shadow:0 0 0 1px rgba(0,0,0,.12)}
 .ally .cr{background:linear-gradient(#002b7f 0 16.6%,#fff 0 33.3%,#ce1126 0 66.6%,#fff 0 83.3%,#002b7f 0)}
 .ally .do{background:linear-gradient(#fff,#fff) center/100% 3px no-repeat,linear-gradient(#fff,#fff) center/3px 100% no-repeat,conic-gradient(#ce1126 0 25%,#002d62 0 50%,#ce1126 0 75%,#002d62 0)}
-.mosaic{display:grid;grid-template-columns:1.15fr .85fr;grid-template-rows:1fr 1fr;gap:12px;height:clamp(380px,42vw,560px)}
-.mosaic figure{margin:0;border-radius:22px;overflow:hidden;position:relative;background:#0a2e63}
-.mosaic .m1{grid-row:span 2}
-.mosaic img{width:100%;height:100%;object-fit:cover;display:block;animation:kb 22s ease-in-out infinite alternate}
-.mosaic .m2 img{animation-delay:-6s}.mosaic .m3 img{animation-delay:-12s}
-.mosaic figcaption{position:absolute;left:12px;bottom:12px;padding:6px 12px;border-radius:999px;background:rgba(6,28,62,.72);font-size:13px;font-weight:600}
-@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.08)}}
+.hbar{max-width:1240px;width:100%;margin:0 auto;padding:0 max(5vw,16px) 30px;display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.dots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;flex:1;max-width:760px}
+.dots button{background:none;border:0;color:#fff;text-align:left;padding:10px 0 0;cursor:pointer;font:600 14px Figtree,sans-serif;opacity:.6;transition:opacity .3s;min-height:44px}
+.dots button:hover,.dots button.on{opacity:1}
+.dots i{display:block;height:3px;border-radius:2px;background:rgba(255,255,255,.3);margin-bottom:10px;overflow:hidden}
+.dots i::after{content:"";display:block;height:100%;width:100%;background:var(--gold);transform:scaleX(0);transform-origin:left}
+.dots button.on i::after{animation:prog var(--t,7s) linear forwards}
+.dots button.done i::after{transform:scaleX(1)}
+@keyframes prog{to{transform:scaleX(1)}}
+.dots small{display:block;font-size:12px;font-weight:500;opacity:.75;margin-bottom:2px}
+.cue{display:flex;flex-direction:column;align-items:center;gap:8px;color:#fff;text-decoration:none;font-size:13px;font-weight:600;flex:none}
+.cue span{width:26px;height:42px;border:2px solid rgba(255,255,255,.8);border-radius:14px;position:relative}
+.cue span::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#fff;animation:wheel 1.8s ease-in-out infinite}
+@keyframes wheel{0%{opacity:0;transform:translateY(-4px)}40%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
+@media(max-width:760px){.hin{padding-top:110px}.dots small{display:none}.dots button{font-size:12px}.cue{display:none}.dots{gap:8px}}
+@media(max-width:480px){.dots button span.lab{display:none}}
+/* intro curtain */
+:root{--d:1.5s}
+.intro{position:fixed;inset:0;z-index:60;background:#06244f;display:grid;place-items:center;animation:curtain .9s cubic-bezier(.7,0,.2,1) 1.25s forwards;pointer-events:none}
+.intro .logo{font-size:clamp(48px,9vw,110px);color:#fff;opacity:0;transform:scale(.92);animation:logoin .9s cubic-bezier(.2,.8,.2,1) .1s forwards}
+.intro .logo .d{color:#7fb2ff}
+.intro .logo svg{width:1.8em;height:.86em;color:#fff}
+.intro .logo svg path{stroke-dasharray:60;stroke-dashoffset:60;animation:draw 1s ease .35s forwards}
+@keyframes logoin{to{opacity:1;transform:none}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes curtain{to{transform:translateY(-100%)}}
+.skip .intro{display:none}.skip{--d:0s}
 @keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
-.hero .txt>*{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
-.hero .txt>:nth-child(2){animation-delay:.12s}.hero .txt>:nth-child(3){animation-delay:.24s}.hero .txt>:nth-child(4){animation-delay:.36s}
-.mosaic figure{animation:rise 1s cubic-bezier(.2,.7,.2,1) both}.mosaic .m2{animation-delay:.2s}.mosaic .m3{animation-delay:.35s}
-@media(max-width:860px){.hwrap{grid-template-columns:minmax(0,1fr)}.mosaic{height:clamp(300px,80vw,440px)}}
 /* reveal on scroll (content stays visible without JS) */
+.js .sols .sol:nth-child(3n+2){transition-delay:.12s}.js .sols .sol:nth-child(3n+3){transition-delay:.24s}
+.js .res .bar div b{transform:scaleX(0);transform-origin:left;transition:transform 1.4s cubic-bezier(.2,.8,.2,1) .4s}
+.js .res.in .bar div b{transform:none}
+.js .tl::before{transform:scaleX(0);transform-origin:left;transition:transform 1.6s cubic-bezier(.2,.8,.2,1)}
+.js .tl.in::before{transform:none}
+.js .tl div{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}
+.js .tl.in div{opacity:1;transform:none}
+.js .tl.in div:nth-child(2){transition-delay:.25s}.js .tl.in div:nth-child(3){transition-delay:.5s}.js .tl.in div:nth-child(4){transition-delay:.75s}.js .tl.in div:nth-child(5){transition-delay:1s}
+@media(max-width:820px){.js .tl::before{transform:scaleY(0);transform-origin:top}.js .tl.in::before{transform:none}}
+.js #svcList li{opacity:0;transform:translateX(-14px);transition:opacity .5s,transform .5s}
+.js #svcList.in li{opacity:1;transform:none}
+.card{animation:rise .55s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0) * 35ms)}
+.btn.red{position:relative;overflow:hidden}
+.btn.red::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);animation:shine 4.5s ease-in-out 3s infinite}
+@keyframes shine{0%,70%{left:-60%}100%{left:130%}}
+
 .js .rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
 .js .rv.in{opacity:1;transform:none}
 /* photo strip */
@@ -216,6 +269,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 .sig:nth-of-type(2){animation-delay:.4s}.sig:nth-of-type(3){animation-delay:.8s}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
+<script>try{if(sessionStorage.getItem('rcIntro')||matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('skip');sessionStorage.setItem('rcIntro','1')}catch(e){}</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -224,6 +278,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
   <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></symbol>
 </svg>
 
+<div class="intro" aria-hidden="true"><span class="logo">Rice<span class="d">d</span><span class="o">o</span><svg><use href="#stalk"/></svg></span></div>
 <header class="nav">
   <div class="wrap">
     <a class="logo" href="#inicio" aria-label="RICEDO, inicio">Rice<span class="d">d</span><span class="o">o</span><svg aria-hidden="true"><use href="#stalk"/></svg></a>
@@ -242,21 +297,31 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 
 <main>
 <section class="hero" id="inicio">
-  <div class="hwrap">
-    <div class="txt">
-      <h1>Precisión que transforma el campo dominicano.</h1>
-      <p>Nivelación GNSS, guiado automático, diagnóstico de suelos y manejo del agua para arroceros, cañeros y ganaderos de todo el país. Tecnología probada en 30 países, con asesoría y soporte aquí mismo.</p>
-      <div class="acts">
-        <a class="btn red" href="#contacto">Solicitar evaluación de mi finca</a>
-        <a class="btn ghost" href="#tecnologia">Ver tecnologías</a>
-      </div>
-      <div class="ally"><i aria-hidden="true"><b class="cr"></b><b class="do"></b></i>Distribuidor autorizado de AgriCien en República Dominicana</div>
+  <div class="slides" id="slides">
+    <picture class="slide on"><source media="(min-width:761px)" srcset="img/tractor-niveladora-wide.jpg"><img src="img/tractor-niveladora-md.jpg" srcset="img/tractor-niveladora-md.jpg 826w, img/tractor-niveladora-lg.jpg 1500w" sizes="100vw" alt="Tractor con niveladora en un lote preparado" fetchpriority="high"></picture>
+    <picture class="slide"><source media="(min-width:761px)" srcset="img/nivelacion-trailla-wide.jpg"><img src="img/nivelacion-trailla-md.jpg" srcset="img/nivelacion-trailla-md.jpg 826w, img/nivelacion-trailla-lg.jpg 1500w" sizes="100vw" alt="Traíllas nivelando un lote para siembra" loading="lazy"></picture>
+    <picture class="slide"><source media="(min-width:761px)" srcset="img/dron-wide.jpg"><img src="img/dron-md.jpg" srcset="img/dron-md.jpg 826w, img/dron-lg.jpg 1500w" sizes="100vw" alt="Dron agrícola frente a un arrozal" loading="lazy"></picture>
+    <picture class="slide"><source media="(min-width:761px)" srcset="img/entrega-equipo-wide.jpg"><img src="img/entrega-equipo-md.jpg" srcset="img/entrega-equipo-md.jpg 826w, img/entrega-equipo-lg.jpg 1500w" sizes="100vw" alt="Equipo de RICEDO entregando un tractor" loading="lazy"></picture>
+  </div>
+  <div class="shade"></div>
+  <div class="hin">
+    <div class="ally fade f4"><i aria-hidden="true"><b class="cr"></b><b class="do"></b></i>Distribuidor autorizado de AgriCien en República Dominicana</div>
+    <h1><span class="ln"><span>Precisión que</span></span><span class="ln"><span>transforma el campo</span></span><span class="ln"><span>dominicano.</span></span></h1>
+    <p class="rot fade f1">Tecnología de precisión para <span class="win" aria-live="polite"><b id="rotw">arroceros</b></span></p>
+    <p class="sub fade f2">Nivelación GNSS, guiado automático, diagnóstico de suelos y manejo del agua, con asesoría y soporte aquí mismo.</p>
+    <div class="acts fade f3">
+      <a class="btn red" href="#contacto">Solicitar evaluación de mi finca</a>
+      <a class="btn ghost" href="#soluciones">Ver soluciones</a>
     </div>
-    <div class="mosaic">
-      <figure class="m1"><img style="object-position:50% 55%" src="img/arroz-montana-md.jpg" srcset="img/arroz-montana-md.jpg 826w, img/arroz-montana-lg.jpg 1500w" sizes="(max-width:860px) 60vw, 34vw" alt="Surcos de arroz maduro con la cordillera al fondo" fetchpriority="high"><figcaption>Arroz listo para cosecha</figcaption></figure>
-      <figure class="m2"><img style="object-position:50% 64%" src="img/tractor-niveladora-md.jpg" srcset="img/tractor-niveladora-md.jpg 826w, img/tractor-niveladora-lg.jpg 1500w" sizes="(max-width:860px) 40vw, 22vw" alt="Tractor con niveladora en un lote recién preparado"><figcaption>Nivelación de suelos</figcaption></figure>
-      <figure class="m3"><img style="object-position:50% 84%" src="img/dron-md.jpg" srcset="img/dron-md.jpg 826w, img/dron-lg.jpg 1500w" sizes="(max-width:860px) 40vw, 22vw" alt="Dron agrícola frente a un arrozal verde"><figcaption>Monitoreo con dron</figcaption></figure>
+  </div>
+  <div class="hbar fade f5">
+    <div class="dots" id="dots">
+      <button type="button" data-s="0" class="on" aria-current="true" aria-label="Ver foto: Nivelación de suelos"><i></i><small>01</small><span class="lab">Nivelación de suelos</span></button>
+      <button type="button" data-s="1" aria-label="Ver foto: Preparación de tierras"><i></i><small>02</small><span class="lab">Preparación de tierras</span></button>
+      <button type="button" data-s="2" aria-label="Ver foto: Monitoreo con dron"><i></i><small>03</small><span class="lab">Monitoreo con dron</span></button>
+      <button type="button" data-s="3" aria-label="Ver foto: Entrega y soporte"><i></i><small>04</small><span class="lab">Entrega y soporte</span></button>
     </div>
+    <a class="cue" href="#soluciones"><span></span>Descubra más</a>
   </div>
 </section>
 
@@ -271,14 +336,14 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 
 <section class="band" id="soluciones">
   <div class="wrap">
-    <div class="head"><div><h2>Soluciones para cada necesidad de su finca</h2><p class="lede">Usted nos dice qué quiere resolver. Nosotros armamos la combinación de servicio, tecnología y especialista.</p></div></div>
+    <div class="head rv"><div><h2>Soluciones para cada necesidad de su finca</h2><p class="lede">Usted nos dice qué quiere resolver. Nosotros armamos la combinación de servicio, tecnología y especialista.</p></div></div>
     <div class="sols" id="sols"></div>
   </div>
 </section>
 
 <section class="band cat" id="tecnologia">
   <div class="wrap">
-    <div class="head"><div><h2>Tecnología de marcas líderes</h2><p class="lede">Equipos y software con ficha técnica, instalación y soporte postventa. Filtre por lo que necesita.</p></div></div>
+    <div class="head rv"><div><h2>Tecnología de marcas líderes</h2><p class="lede">Equipos y software con ficha técnica, instalación y soporte postventa. Filtre por lo que necesita.</p></div></div>
     <div class="chips" id="chips" role="group" aria-label="Filtrar tecnologías"></div>
     <div class="grid" id="grid" aria-live="polite"></div>
     <p class="note" id="count"></p>
@@ -291,7 +356,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
     <div>
       <h2>Servicios de ingeniería y campo</h2>
       <p class="lede" style="margin-bottom:26px">Del levantamiento topográfico al soporte técnico, con profesionales capacitados por el fabricante.</p>
-      <ul id="svcList"></ul>
+      <ul id="svcList" class="rv"></ul>
     </div>
     <aside class="route rv" aria-label="Cómo trabajamos">
       <h3>Cómo trabajamos con usted</h3>
@@ -306,13 +371,13 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 </section>
 
 <section class="strip" aria-label="Galería de campo">
-  <div class="head"><div><h2>En el campo con RICEDO</h2><p class="lede">Trabajo real en fincas dominicanas: preparación de tierra, nivelación, cosecha y entrega de equipos.</p></div></div>
+  <div class="head rv"><div><h2>En el campo con RICEDO</h2><p class="lede">Trabajo real en fincas dominicanas: preparación de tierra, nivelación, cosecha y entrega de equipos.</p></div></div>
   <div class="track" id="track"></div>
 </section>
 
 <section class="band" id="resultados" style="padding-top:0">
   <div class="wrap">
-    <div class="head"><div><h2>Resultados medidos en campo</h2><p class="lede">Casos documentados por el equipo de AgriCien, que ahora llegan a productores dominicanos a través de RICEDO.</p></div></div>
+    <div class="head rv"><div><h2>Resultados medidos en campo</h2><p class="lede">Casos documentados por el equipo de AgriCien, que ahora llegan a productores dominicanos a través de RICEDO.</p></div></div>
     <div class="res rv">
       <div class="big">
         <strong>+30 %</strong>
@@ -330,7 +395,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 
 <section class="band ally2" id="alianza">
   <div class="wrap">
-    <div class="head"><div><h2>Costa Rica y República Dominicana, una misma visión del campo</h2><p class="lede">AgriCien trabaja en el país desde hace más de una década. RICEDO acerca esa experiencia a cada productor, con atención local.</p></div></div>
+    <div class="head rv"><div><h2>Costa Rica y República Dominicana, una misma visión del campo</h2><p class="lede">AgriCien trabaja en el país desde hace más de una década. RICEDO acerca esa experiencia a cada productor, con atención local.</p></div></div>
     <div class="tl rv">
       <div><b>2015</b><span>AgriCien abre oficina socia en República Dominicana.</span></div>
       <div><b>2016</b><span>Programa de productividad agrícola en San Juan de la Maguana, financiado por el BID.</span></div>
@@ -354,7 +419,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
       </div>
     </div>
     <div>
-      <form id="form" novalidate>
+      <form id="form" class="rv" novalidate>
         <div class="row">
           <div class="f"><label for="nombre">Nombre <i>*</i></label><input id="nombre" name="nombre" autocomplete="given-name"><span class="e"></span></div>
           <div class="f"><label for="apellido">Apellido <i>*</i></label><input id="apellido" name="apellido" autocomplete="family-name"><span class="e"></span></div>
@@ -462,7 +527,7 @@ let cur='all';
 const drawCat=()=>{
   $('#chips').innerHTML=Object.entries(cats).map(([k,v])=>`<button type="button" data-c="${k}" aria-pressed="${k===cur}">${v}<em>${k==='all'?tech.length:tech.filter(t=>t[1]===k).length}</em></button>`).join('');
   const list=tech.filter(t=>cur==='all'||t[1]===cur);
-  $('#grid').innerHTML=list.map(([b,c,n,d])=>`<article class="card"><small>${esc(b)}</small><h3>${esc(n)}</h3><p>${esc(d)}</p></article>`).join('');
+  $('#grid').innerHTML=list.map(([b,c,n,d],i)=>`<article class="card" style="--i:${i}"><small>${esc(b)}</small><h3>${esc(n)}</h3><p>${esc(d)}</p></article>`).join('');
   $('#count').textContent=`Mostrando ${list.length} de 70 tecnologías disponibles. Pregúntenos por la ficha técnica completa de cualquier equipo.`;
 };
 $('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.c;drawCat()});
@@ -470,7 +535,7 @@ drawCat();
 
 /* ---------- services ---------- */
 const svc=[['Topografía GNSS RTK','Levantamiento terrestre de precisión'],['Diseño de nivelación de suelos','Ingeniería del agua superficial'],['Diseño de fincas agrícolas','Lotes, caminos, riego y drenaje'],['Diseño de fincas ganaderas','Apartos, caminos y abrevaderos'],['Plan de pastoreo regenerativo','Pastoreo planificado'],['Muestreo de compactación','Estudio de campo, mapas y soluciones'],['Permeabilidad de suelos','Cómo se mueve el agua en su suelo'],['SIG, geografía e hidrología','Información de grandes áreas'],['LiDAR y fotogrametría con dron','De la nube de puntos al diseño'],['Capacitación en SIG y datos','Para gerentes y operadores'],['Soporte técnico postventa','Técnicos formados por el fabricante']];
-$('#svcList').innerHTML=svc.map(([t,d])=>`<li><svg><use href="#tick"/></svg><div><b>${t}</b><span>${d}</span></div></li>`).join('');
+$('#svcList').innerHTML=svc.map(([t,d],i)=>`<li style="transition-delay:${i*60}ms"><svg><use href="#tick"/></svg><div><b>${t}</b><span>${d}</span></div></li>`).join('');
 
 /* ---------- results ---------- */
 const res=[['+60 %','de rendimiento en caña con la primera nivelación GNSS de su industria.','KTIS, Tailandia, 2023'],['60 → 100 %','del área germinada al corregir el microrrelieve con nivelación GNSS.','Proyectos de nivelación AgriCien'],['−30 %','de energía en bombeo, regando más área con el mismo caudal.','AMSA, Nicaragua'],['4 → 7,1 t/ha','de arroz solo con manejo óptimo del agua, sin más insumos.','CAEI Los Palacios, Cuba']];
@@ -483,9 +548,25 @@ const ints=[...sols.map(x=>x[4]),'Compra de un equipo específico','Soporte téc
 const opts=(id,a)=>{$(id).insertAdjacentHTML('beforeend',a.map(v=>`<option>${esc(v)}</option>`).join(''))};
 opts('#provincia',provs);opts('#cultivo',cults);opts('#interes',ints);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-int]');if(!b)return;$('#interes').value=b.dataset.int;$('#contacto').scrollIntoView();setTimeout(()=>$('#nombre').focus({preventScroll:true}),400)});
+/* ---------- hero slideshow ---------- */
+const sl=[...document.querySelectorAll('#slides .slide')],dt=[...document.querySelectorAll('#dots button')];
+let cs=0,timer=null;const DUR=7000;
+const go=n=>{cs=(n+sl.length)%sl.length;sl.forEach((s,i)=>s.classList.toggle('on',i===cs));dt.forEach((b,i)=>{b.classList.toggle('on',i===cs);b.classList.toggle('done',i<cs);if(i===cs)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');const bar=b.querySelector('i');bar.style.display='none';bar.offsetHeight;bar.style.display=''});clearTimeout(timer);timer=setTimeout(()=>go(cs+1),DUR)};
+document.documentElement.style.setProperty('--t',DUR+'ms');
+$('#dots').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.s)});
+const startDelay=document.documentElement.classList.contains('skip')?0:1500;
+setTimeout(()=>go(0),startDelay);
+/* ---------- rotating word ---------- */
+const words=['arroceros','cañeros','ganaderos','ingenios','cooperativas','agroindustrias'];let wi=0;
+const win=document.querySelector('.rot .win');
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{wi=(wi+1)%words.length;const nb=document.createElement('b');nb.textContent=words[wi];nb.className='in';const old=win.querySelector('b:not(.in):not(.out)');win.appendChild(nb);requestAnimationFrame(()=>requestAnimationFrame(()=>{nb.className='';if(old){old.className='out';setTimeout(()=>old.remove(),650)}}))},2400);
+/* ---------- nav turns solid after the hero ---------- */
+const nav=$('.nav');
+const solid=()=>nav.classList.toggle('solid',scrollY>40||menuOpen);
+let menuOpen=false;addEventListener('scroll',solid,{passive:true});solid();
 const menu=$('#menuList'),mb=$('#menuBtn');
-mb.addEventListener('click',()=>{const o=menu.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
-menu.addEventListener('click',e=>{if(e.target.closest('a')){menu.classList.remove('open');mb.setAttribute('aria-expanded',false)}});
+mb.addEventListener('click',()=>{const o=menu.classList.toggle('open');menuOpen=o;solid();mb.setAttribute('aria-expanded',o)});
+menu.addEventListener('click',e=>{if(e.target.closest('a')){menu.classList.remove('open');menuOpen=false;solid();mb.setAttribute('aria-expanded',false)}});
 const form=$('#form');
 const setErr=(id,msg)=>{const f=$('#'+id).closest('.f');f.querySelector('.e').textContent=msg||'';if(msg)f.dataset.err='';else delete f.dataset.err;return !msg};
 const phoneOk=v=>{const d=v.replace(/\D/g,'');if(v.trim().startsWith('+'))return d.length>=8&&d.length<=15;return(d.length===10&&/^(809|829|849)/.test(d))||(d.length===11&&/^1(809|829|849)/.test(d))};
