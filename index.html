@@ -226,10 +226,10 @@ html.modal{overflow:hidden}
 /* services + route */
 .svc{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,64px);align-items:start}
 .svc ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px}
-.svc li{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
-.svc li svg{flex:none;width:22px;height:22px;color:var(--green);margin-top:2px}
-.svc li b{display:block;font-weight:600}
-.svc li span{font-size:14px;color:var(--soft)}
+.svc ul li{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.svc ul li svg{flex:none;width:22px;height:22px;color:var(--green);margin-top:2px}
+.svc ul li b{display:block;font-weight:600}
+.svc ul li span{font-size:14px;color:var(--soft)}
 .route{background:var(--olive) var(--curvas);color:#fff;border-radius:26px;padding:30px;position:sticky;top:96px}
 .route h3{font-size:24px;margin-bottom:22px}
 .route ol{list-style:none;margin:0;padding:0;position:relative}
@@ -240,7 +240,33 @@ html.modal{overflow:hidden}
 .route li:last-child i{background:var(--gold);color:#1f2614}
 .route b{display:block;font:700 18px Poppins,sans-serif;margin-top:2px}
 .route span{color:var(--onolive);font-size:15px}
+.route .rsub{color:var(--onolive);font-size:15px;margin:-12px 0 22px}
 @media(max-width:860px){.svc{grid-template-columns:minmax(0,1fr)}.route{position:static}}
+/* nivelación de pendiente variable */
+.lev{background:var(--panel)}
+.levs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.levs figure{margin:0;background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:18px 18px 16px;display:flex;flex-direction:column}
+.levs figcaption{display:flex;gap:10px;align-items:baseline;font-weight:600;font-size:17px;margin-bottom:10px}
+.levs figcaption i{font-style:normal;color:var(--gold);font-weight:700;font-size:14px}
+.levs svg{display:block;width:100%;height:auto;border-radius:12px;background:#eef3f8}
+.levs svg text{font:500 11px Poppins,sans-serif;fill:#1f2614}
+.levs p{font-size:14px;color:var(--soft);margin-top:10px}
+.levs .key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;margin-top:8px}
+.levs .key span{display:inline-flex;align-items:center;gap:6px}
+.levs .key span::before{content:"";width:12px;height:12px;border-radius:3px;background:var(--k)}
+.lv-gr{fill:#ddd0ac;stroke:#8c7a4e;stroke-width:1.2}.lv-gr2{fill:#ece5d1;stroke:#b3a57f;stroke-width:1;stroke-dasharray:3 3}
+.lv-wa{fill:#9cc7ff}.lv-cut{fill:#c9b458}.lv-fil{fill:#5fae6b}.lv-dk{fill:#c4b287;stroke:#8c7a4e;stroke-width:1.2}
+.lv-dl{fill:none;stroke:#1f2614;stroke-width:1.6;stroke-dasharray:6 4}
+.levx{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:18px;margin-top:18px}
+.lam{background:var(--olive) var(--curvas);color:#fff;border-radius:20px;padding:28px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;min-height:200px}
+.lam strong{font:700 clamp(44px,6vw,72px)/1 Poppins,sans-serif;letter-spacing:-.03em;color:var(--gold)}
+.lam span{color:var(--onolive);max-width:30ch}
+.levx>div:last-child{padding:8px 4px}
+.levx h3{margin-bottom:12px}
+.levx ul{margin:0 0 14px;padding-left:20px;display:grid;gap:6px}
+.levx li::marker{color:var(--green)}
+.levx .src{font-size:13px;color:var(--soft);margin-bottom:18px}
+@media(max-width:860px){.levs,.levx{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){.svc ul{grid-template-columns:minmax(0,1fr)}}
 /* results */
 .res{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px}
@@ -369,15 +395,15 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 <section class="figs band" aria-label="Respaldo en cifras">
   <div class="wrap">
     <div><strong>34 años</strong><span>de experiencia de AgriCien en agricultura científica, desde 1992</span></div>
-    <div><strong>70</strong><span>tecnologías con ficha técnica disponibles para la República Dominicana</span></div>
-    <div><strong>12 marcas</strong><span>líderes: Topcon, Ag Leader, Falker, Ditch Assist, Cerea y más</span></div>
+    <div><strong>48</strong><span>tecnologías con ficha técnica y documento del fabricante</span></div>
+    <div><strong>16 marcas</strong><span>líderes: Topcon, Ag Leader, Falker, DitchAssist, Yeomans y más</span></div>
     <div><strong>+30 %</strong><span>de producción de arroz con nivelación GNSS en La Vega</span></div>
   </div>
 </section>
 
 <section class="band" id="soluciones">
   <div class="wrap">
-    <div class="head rv"><div><h2>Soluciones para cada necesidad de su finca</h2><p class="lede">Usted nos dice qué quiere resolver. Nosotros armamos la combinación de servicio, tecnología y especialista.</p></div></div>
+    <div class="head rv"><div><h2>Lo que hacemos en su finca</h2><p class="lede">Seis líneas de trabajo con un mismo punto de partida: medir antes de decidir.</p></div></div>
     <div class="sols" id="sols"></div>
   </div>
 </section>
@@ -404,14 +430,32 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
       <ul id="svcList" class="rv"></ul>
     </div>
     <aside class="route rv" aria-label="Cómo trabajamos">
-      <h3>Cómo trabajamos con usted</h3>
+      <h3>Cómo trabajamos</h3>
+      <p class="rsub">De la necesidad a la solución, desde la primera conversación hasta el resultado medido en campo.</p>
       <ol>
-        <li><i>1</i><div><b>Visita y diagnóstico</b><span>Conocemos su finca, cultivo, suelo y agua.</span></div></li>
-        <li><i>2</i><div><b>Diseño de la solución</b><span>Topografía, planos y la tecnología justa para su escala.</span></div></li>
-        <li><i>3</i><div><b>Implementación</b><span>Instalación, calibración y capacitación de su personal.</span></div></li>
-        <li><i>4</i><div><b>Soporte y resultados</b><span>Acompañamiento postventa y medición en campo.</span></div></li>
+        <li><i>01</i><div><b>Escuchamos</b><span>Nos cuenta el cultivo, la superficie y lo que necesita resolver.</span></div></li>
+        <li><i>02</i><div><b>Medimos</b><span>Visita técnica y levantamiento en campo: topografía, suelo y agua.</span></div></li>
+        <li><i>03</i><div><b>Diseñamos</b><span>Propuesta técnica con la solución, el alcance y la inversión.</span></div></li>
+        <li><i>04</i><div><b>Ejecutamos</b><span>Trabajo en campo con tecnología GNSS y el especialista indicado.</span></div></li>
+        <li><i>05</i><div><b>Comprobamos</b><span>Medimos el resultado y le entregamos la evidencia.</span></div></li>
       </ol>
     </aside>
+  </div>
+</section>
+
+<section class="band lev" id="nivelacion">
+  <div class="wrap">
+    <div class="head rv"><div><h2>Nivelación GNSS de pendiente variable</h2><p class="lede">Se mueve tierra solo donde hace falta. La guía satelital RTK crea una superficie continua y suave que respeta el relieve general del terreno: se corta y se rellena únicamente donde el microrrelieve impide que el agua se mueva.</p></div></div>
+    <div class="levs rv" id="levs"></div>
+    <div class="levx rv">
+      <div class="lam"><strong>5 a 10 cm</strong><span>Altura de la lámina de agua lograda en arrozales nivelados con guía GNSS.</span></div>
+      <div>
+        <h3>Lo observado en arrozales nivelados con GNSS</h3>
+        <ul><li>Levantamiento topográfico más rápido.</li><li>Mayor precisión en la nivelación del suelo.</li><li>Diques trazados con alta precisión.</li><li>Riego más uniforme y mejor establecimiento del cultivo.</li></ul>
+        <p class="src">Fuentes: ensayo de los kits de AgriCien en campos arroceros (convenio IAgric y AgriCien) y estudio de caso de cinco años seguidos (2011 a 2015) de nivelación de pendiente variable en un arrozal del Pacífico de Costa Rica.</p>
+        <button type="button" class="btn red" data-int="Nivelación GNSS">Quiero nivelar mi finca</button>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -524,25 +568,28 @@ const icon={
 agua:'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11Z"/><path d="M9 15a3 3 0 0 0 3 3"/>',
 suelo:'<path d="M3 8h18M3 13h18M3 18h18"/><path d="M8 4v4M15 9v4M10 14v4"/>',
 auto:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/><path d="M12 4v5.5M4.5 14.5l5.2-1.6M19.5 14.5l-5.2-1.6"/>',
-gan:'<path d="M3 20c3-6 6-9 9-9s6 3 9 9"/><path d="M7 20c1-4 3-6 5-6s4 2 5 6"/><path d="M12 3v5M9 5l3 3 3-3"/>',
-sig:'<path d="M3 7l6-3 6 3 6-3v13l-6 3-6-3-6 3Z"/><path d="M9 4v13M15 7v13"/>',
+nivel:'<path d="M3 19h18"/><path d="M3 15c3-4 6 2 9-1.5s6 .5 9-1.5"/><circle cx="17" cy="5.5" r="2"/><path d="M17 7.5v3"/>',
+consult:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9zM8.5 12l2 2 4-4M8.5 17h7"/>',
+ldi:'<path d="M3 7c4-2 6 2 9 0s5-2 9 0"/><path d="M3 12c4-2 6 2 9 0s5-2 9 0"/><path d="M3 17c4-2 6 2 9 0s5-2 9 0"/>',
 fact:'<path d="M5 20V10M11 20V4M17 20v-7"/><path d="M3 20h18"/>'};
 /* foto y punto de enfoque vertical (%) para que el sujeto quede siempre dentro del recorte */
-const solPh={agua:['nivelacion-trailla',72],suelo:['arrozal',48],auto:['tractor-niveladora',64],gan:['arroz-montana',58],sig:['dron',82],fact:['cosecha',52]};
+const solPh={consult:['cosecha',52],agua:['arrozal',48],nivel:['nivelacion-trailla',72],auto:['dron',82],ldi:['arroz-montana',58],fact:['tractor-niveladora',64]};
+/* los 6 servicios del catálogo RICEDO x AgriCien (pág. 3), en su orden */
 const sols=[
-['agua','Riego, drenaje y nivelación','Agua bien manejada: ni encharcamientos ni sequía en el lote.',['Nivelación GNSS y láser al milímetro','Drenaje superficial y subterráneo','Programación del riego con sensores y clima'],'Nivelación, riego y drenaje'],
-['suelo','Suelos, cultivos y nutrición','Diagnóstico químico, físico y biológico para fertilizar con criterio.',['Mapas de compactación y fertilidad','Estrategia de nutrición por fenología','Regeneración biológica del suelo'],'Suelos y nutrición'],
-['auto','Guiado y agricultura de precisión','Menos solapes, menos insumo y jornadas más productivas.',['Piloto automático GNSS RTK','Pulverización de tasa variable','Monitores de rendimiento y software'],'Guiado y precisión'],
-['gan','Ganadería y pasturas','Pasto verde en época seca con diseño hidrológico de la finca.',['Líneas de Infiltración (LDI)','Pastoreo regenerativo planificado','Diseño de apartos, caminos y abrevaderos'],'Ganadería y pasturas'],
-['sig','Inteligencia territorial','Monitoreo satelital y mapas para decidir con datos.',['YieldRadar: vigor y alertas de la finca','SIG, LiDAR y fotogrametría con dron','Verificación de garantías para banca'],'Monitoreo satelital y SIG'],
-['fact','Factibilidad de proyectos','Antes de invertir, sepa si el proyecto funciona.',['Factibilidad técnica y ambiental','Evaluación financiera y de riesgos','Planificación de nuevas fincas'],'Factibilidad de proyectos']];
+['consult','Consultoría agrícola','Diagnóstico de la finca y recomendaciones técnicas para mejorar la producción, desde el suelo hasta la cosecha.',['Diagnóstico de suelos: compactación, fertilidad y humedad','Estrategia de nutrición por etapa del cultivo','Gestión agrícola, operativa y administrativa'],'Consultoría agrícola'],
+['agua','Manejo del agua','Riego y drenaje diseñados según la topografía y el suelo, para que el agua llegue donde hace falta y salga donde sobra.',['Diseño de riego y drenaje','Drenaje superficial y subterráneo con DitchAssist','Sensores de caudal y control de motores de riego'],'Manejo del agua: riego y drenaje'],
+['nivel','Nivelación GNSS','Levantamiento topográfico, diseño de la superficie y nivelación con guía satelital de precisión centimétrica (RTK).',['Nivelación de pendiente variable','Diseño de mejor ajuste: menos tierra movida','Lámina de agua uniforme en arroz'],'Nivelación GNSS'],
+['auto','Agricultura de precisión','Mapas, datos y aplicación automatizada de insumos para tratar cada zona del lote según lo que necesita.',['Piloto automático y control de secciones','Aplicación de insumos a tasa variable','YieldRadar: vigor y alertas de la finca'],'Agricultura de precisión'],
+['ldi','Líneas de Infiltración','Trazos sobre el terreno que frenan la escorrentía y reparten el agua de lluvia para que se infiltre y quede en el suelo.',['Diseño hidrológico de la finca','Labranza keyline con arados Yeomans','Más pasto y forraje en época seca'],'Líneas de Infiltración'],
+['fact','Factibilidad de proyectos','Estudios técnicos y económicos para evaluar una inversión agrícola antes de ejecutarla.',['Factibilidad técnica y ambiental','Evaluación financiera y de riesgos','Planificación de nuevas fincas'],'Factibilidad de proyectos']];
 $('#sols').innerHTML=sols.map(([ic,t,p,l,v])=>`<article class="sol rv"><div class="ph"><img src="img/${solPh[ic][0]}-md.jpg" style="object-position:50% ${solPh[ic][1]}%" alt="" loading="lazy"></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icon[ic]}</svg><h3>${t}</h3><p>${p}</p><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul><button type="button" data-int="${v}">Consultar esta solución →</button></article>`).join('');
 
 /* ---------- catalogue (datos en data/tecnologias.js) ---------- */
 const TEC=window.TEC||[],LIN=window.LINEAS||[],WA='18494046353';
 const linName=id=>(LIN.find(x=>x.id===id)||{}).n||'';
 const waLink=t=>`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
-const pic=(t,cls)=>t.img?`<img src="img/tec/${t.s}.jpg" alt="${esc(t.m+' '+t.n)}"${cls?` class="${cls}"`:''} loading="lazy">`:`<b>${esc(t.m)}</b>`;
+const imgSrc=t=>typeof t.img==="string"?t.img:`img/tec/${t.s}.jpg`;
+const pic=(t,cls)=>t.img?`<img src="${imgSrc(t)}" alt="${esc(t.m+' '+t.n)}"${cls?` class="${cls}"`:''} loading="lazy">`:`<b>${esc(t.m)}</b>`;
 let cur='all';
 const drawCat=()=>{
   const used=LIN.filter(l=>TEC.some(t=>t.l===l.id));
@@ -563,7 +610,7 @@ const fillFicha=t=>{
   const pdf=docs.length?`<a class="btn line" href="${esc(docs[0][1])}" target="_blank" rel="noopener">Fuente del fabricante</a>`:`<a class="btn line" href="${waLink(`Hola RICEDO, ¿me pueden enviar la ficha técnica de ${t.m} ${t.n}?`)}" target="_blank" rel="noopener">Solicitar ficha técnica</a>`;
   const more=docs.length>1?`<p class="docs">Documentos del fabricante: ${docs.map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join(' · ')}</p>`:'';
   $('#fxBody').innerHTML=`<div class="hd"><div><div class="kick">${esc(t.m)} · ${esc(linName(t.l))}</div><h2 id="fxTitle">${esc(t.n)}</h2><p class="sub">${esc(t.t)}</p></div><button type="button" class="x" data-close aria-label="Cerrar ficha">×</button></div>
-<div class="im">${t.img?`<img src="img/tec/${t.s}.jpg" alt="${esc(t.m+' '+t.n)}">`:`<b>${esc(t.m)}<br>${esc(t.n)}</b>`}</div>
+<div class="im">${t.img?`<img src="${imgSrc(t)}" alt="${esc(t.m+' '+t.n)}">`:`<b>${esc(t.m)}<br>${esc(t.n)}</b>`}</div>
 <h3>Qué resuelve</h3><p class="q">${esc(t.q)}</p><p class="d">${esc(t.d)}</p>${t.b?`<ul>${t.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
 <h3>Especificaciones esenciales</h3><dl>${t.sp.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
 <div class="acts"><a class="btn wa" href="${waLink(`Hola RICEDO, quisiera cotizar: ${t.m} ${t.n}.`)}" target="_blank" rel="noopener">Cotizar por WhatsApp</a><button type="button" class="btn red" data-req="${t.s}">Enviar solicitud</button>${pdf}</div>${more}`;
@@ -596,6 +643,28 @@ fromHash();
 /* ---------- services ---------- */
 const svc=[['Topografía GNSS RTK','Levantamiento terrestre de precisión'],['Diseño de nivelación de suelos','Ingeniería del agua superficial'],['Diseño de fincas agrícolas','Lotes, caminos, riego y drenaje'],['Diseño de fincas ganaderas','Apartos, caminos y abrevaderos'],['Plan de pastoreo regenerativo','Pastoreo planificado'],['Muestreo de compactación','Estudio de campo, mapas y soluciones'],['Permeabilidad de suelos','Cómo se mueve el agua en su suelo'],['SIG, geografía e hidrología','Información de grandes áreas'],['LiDAR y fotogrametría con dron','De la nube de puntos al diseño'],['Capacitación en SIG y datos','Para gerentes y operadores'],['Soporte técnico postventa','Técnicos formados por el fabricante']];
 $('#svcList').innerHTML=svc.map(([t,d],i)=>`<li style="transition-delay:${i*60}ms"><svg><use href="#tick"/></svg><div><b>${t}</b><span>${d}</span></div></li>`).join('');
+
+/* ---------- nivelación de pendiente variable (diagrama del catálogo, pág. 4) ---------- */
+{
+const W=360,H=150,T=x=>100-24*Math.exp(-(((x-95)/52)**2))+20*Math.exp(-(((x-245)/48)**2))+3*Math.sin(x/11),D=x=>97+x*.012,WL=109;
+const pts=f=>{const s=[];for(let x=0;x<=W;x+=4)s.push(x+','+f(x).toFixed(1));return s};
+const poly=(top,bot,c)=>`<polygon class="${c}" points="${[...pts(top),...pts(bot).reverse()].join(' ')}"/>`;
+const ground=(f,c='lv-gr')=>poly(f,()=>H,c);
+const xs=[...Array(W/4+1).keys()].map(i=>i*4),cl=x=>Math.min(Math.max(x,90),W-90);
+const hi=xs.reduce((a,x)=>T(x)<T(a)?x:a),lo=xs.reduce((a,x)=>T(x)>T(a)?x:a);
+const lab=(x,y,t)=>`<text x="${cl(x)}" y="${y.toFixed(0)}" text-anchor="middle">${t}</text>`;
+const dike=x=>`<polygon class="lv-dk" points="${x-13},${D(x)} ${x-4},${D(x)-18} ${x+4},${D(x)-18} ${x+13},${D(x)}"/>`;
+const svg=(a,b)=>`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${a}">${b}</svg>`;
+const figs=[
+ ['01','Antes de nivelar','Terreno natural con microrrelieve: zonas altas sin agua y zonas bajas con exceso de agua.',
+  svg('Terreno natural: el agua se acumula en la zona baja',ground(T)+poly(x=>Math.min(WL,T(x)),T,'lv-wa')+lab(hi,T(hi)-12,'Zona alta, sin agua')+lab(lo,WL-22,"Zona baja, con exceso de agua")),''],
+ ['02','Corte y relleno','Con el diseño de mejor ajuste se retira suelo donde sobra y se aporta donde falta.',
+  svg('Corte y relleno respecto a la superficie de diseño',ground(T,'lv-gr2')+poly(x=>Math.min(T(x),D(x)),D,'lv-cut')+poly(D,x=>Math.max(T(x),D(x)),'lv-fil')+`<polyline class="lv-dl" points="${pts(D).join(' ')}"/>`+lab(W/2,30,"Superficie de diseño (GNSS)")),
+  '<div class="key"><span style="--k:#c9b458">Corte: se retira suelo</span><span style="--k:#5fae6b">Relleno: se aporta suelo</span></div>'],
+ ['03','Después de nivelar','Superficie continua y suave, diques trazados con precisión y lámina de agua uniforme.',
+  svg('Terreno nivelado con lámina de agua uniforme entre diques',ground(D)+poly(x=>D(x)-9,D,"lv-wa")+dike(84)+dike(276)+lab(84,D(84)-26,"Dique")+lab(W/2+20,D(W/2)-24,"Lámina de agua uniforme")),'']];
+$('#levs').innerHTML=figs.map(([n,t,p,s,k])=>`<figure><figcaption><i>${n}</i>${t}</figcaption>${s}${k}<p>${p}</p></figure>`).join('');
+}
 
 /* ---------- results ---------- */
 const res=[['+60 %','de rendimiento en caña con la primera nivelación GNSS de su industria.','KTIS, Tailandia, 2023'],['60 → 100 %','del área germinada al corregir el microrrelieve con nivelación GNSS.','Proyectos de nivelación AgriCien'],['−30 %','de energía en bombeo, regando más área con el mismo caudal.','AMSA, Nicaragua'],['4 → 7,1 t/ha','de arroz solo con manejo óptimo del agua, sin más insumos.','CAEI Los Palacios, Cuba']];

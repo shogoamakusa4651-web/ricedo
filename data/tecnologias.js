@@ -286,6 +286,7 @@ window.TEC = [
 {s:'yieldradar', l:7, m:'AgriCien', n:'YieldRadar Monitoreo', t:'Vigor y alertas de la finca',
  q:'Monitoreo satelital de la finca: vigor del cultivo, cobertura y alertas de cambio.',
  d:'Herramienta digital geoespacial de AgriCien con reportes verificables para productores e instituciones.',
- sp:[['Entregable','Reportes periódicos y tablero web'],['Datos','Vigor de cultivo, cobertura y alertas de cambio']],
- img:false, pdf:null}
+ b:['Mapa de vigor del cultivo por lote, con imágenes satelitales','Alertas cuando un lote cambia, para ir directo al problema','Reportes verificables para banca e instituciones'],
+ sp:[['Entregable','Reportes periódicos y tablero web'],['Datos','Vigor de cultivo, cobertura y alertas de cambio'],['Módulos','Monitoreo satelital y verificación de créditos; agua en desarrollo'],['Desarrollo','Software propio de AgriCien']],
+ img:'img/tec/yieldradar.svg', pdf:null}
 ];
