@@ -85,7 +85,7 @@ a{color:inherit}
 .ally .cr{background:linear-gradient(#002b7f 0 16.6%,#fff 0 33.3%,#ce1126 0 66.6%,#fff 0 83.3%,#002b7f 0)}
 .ally .do{background:linear-gradient(#fff,#fff) center/100% 3px no-repeat,linear-gradient(#fff,#fff) center/3px 100% no-repeat,conic-gradient(#ce1126 0 25%,#002d62 0 50%,#ce1126 0 75%,#002d62 0)}
 .hbar{max-width:1240px;width:100%;margin:0 auto;padding:0 max(5vw,16px) 30px;display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
-.dots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;flex:1;max-width:760px}
+.dots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;flex:1;max-width:760px}
 .dots button{background:none;border:0;color:#fff;text-align:left;padding:10px 0 0;cursor:pointer;font:600 14px Figtree,sans-serif;opacity:.6;transition:opacity .3s;min-height:44px}
 .dots button:hover,.dots button.on{opacity:1}
 .dots i{display:block;height:3px;border-radius:2px;background:rgba(255,255,255,.3);margin-bottom:10px;overflow:hidden}
@@ -301,7 +301,6 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
     <picture class="slide on"><source media="(min-width:761px)" srcset="img/tractor-niveladora-wide.jpg"><img src="img/tractor-niveladora-md.jpg" srcset="img/tractor-niveladora-md.jpg 826w, img/tractor-niveladora-lg.jpg 1500w" sizes="100vw" alt="Tractor con niveladora en un lote preparado" fetchpriority="high"></picture>
     <picture class="slide"><source media="(min-width:761px)" srcset="img/nivelacion-trailla-wide.jpg"><img src="img/nivelacion-trailla-md.jpg" srcset="img/nivelacion-trailla-md.jpg 826w, img/nivelacion-trailla-lg.jpg 1500w" sizes="100vw" alt="Traíllas nivelando un lote para siembra" loading="lazy"></picture>
     <picture class="slide"><source media="(min-width:761px)" srcset="img/dron-wide.jpg"><img src="img/dron-md.jpg" srcset="img/dron-md.jpg 826w, img/dron-lg.jpg 1500w" sizes="100vw" alt="Dron agrícola frente a un arrozal" loading="lazy"></picture>
-    <picture class="slide"><source media="(min-width:761px)" srcset="img/entrega-equipo-wide.jpg"><img src="img/entrega-equipo-md.jpg" srcset="img/entrega-equipo-md.jpg 826w, img/entrega-equipo-lg.jpg 1500w" sizes="100vw" alt="Equipo de RICEDO entregando un tractor" loading="lazy"></picture>
   </div>
   <div class="shade"></div>
   <div class="hin">
@@ -319,7 +318,6 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
       <button type="button" data-s="0" class="on" aria-current="true" aria-label="Ver foto: Nivelación de suelos"><i></i><small>01</small><span class="lab">Nivelación de suelos</span></button>
       <button type="button" data-s="1" aria-label="Ver foto: Preparación de tierras"><i></i><small>02</small><span class="lab">Preparación de tierras</span></button>
       <button type="button" data-s="2" aria-label="Ver foto: Monitoreo con dron"><i></i><small>03</small><span class="lab">Monitoreo con dron</span></button>
-      <button type="button" data-s="3" aria-label="Ver foto: Entrega y soporte"><i></i><small>04</small><span class="lab">Entrega y soporte</span></button>
     </div>
     <a class="cue" href="#soluciones"><span></span>Descubra más</a>
   </div>
@@ -559,7 +557,8 @@ setTimeout(()=>go(0),startDelay);
 /* ---------- rotating word ---------- */
 const words=['arroceros','cañeros','ganaderos','ingenios','cooperativas','agroindustrias'];let wi=0;
 const win=document.querySelector('.rot .win');
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{wi=(wi+1)%words.length;const nb=document.createElement('b');nb.textContent=words[wi];nb.className='in';const old=win.querySelector('b:not(.in):not(.out)');win.appendChild(nb);requestAnimationFrame(()=>requestAnimationFrame(()=>{nb.className='';if(old){old.className='out';setTimeout(()=>old.remove(),650)}}))},2400);
+let rcur=document.getElementById('rotw');
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{if(document.hidden)return;win.querySelectorAll('b').forEach(b=>{if(b!==rcur)b.remove()});wi=(wi+1)%words.length;const nb=document.createElement('b');nb.textContent=words[wi];nb.className='in';win.appendChild(nb);void nb.offsetWidth;nb.className='';const o=rcur;o.className='out';setTimeout(()=>o.remove(),650);rcur=nb},2400);
 /* ---------- nav turns solid after the hero ---------- */
 const nav=$('.nav');
 const solid=()=>nav.classList.toggle('solid',scrollY>40||menuOpen);
