@@ -12,6 +12,7 @@
    b   puntos clave
    sp  especificaciones esenciales [etiqueta, valor]
    img true si hay foto en img/tec/, o la ruta de la imagen
+   fotos opcional: fotos adicionales en la ficha [['ruta','pie de foto'],...]
    pdf documento del fabricante: 'fichas/x.pdf' o enlace https, o lista [['Nombre','ruta'],...] si hay varios
        (el primero es el botón principal); null mientras no exista */
 
@@ -180,12 +181,13 @@ window.TEC = [
  b:['Cuatro anchos de hoja para elegir según el tractor.','Compatible con control láser.','Mástil hidráulico, elevación paralela y doble inclinación opcionales.'],
  sp:[['4000CC','4,0 m, 140–150 HP, 4.495 kg'],['4500CC','4,5 m, 150–160 HP, 4.645 kg'],['5000CC','5,0 m, 160–180 HP, 4.795 kg'],['6000CC','6,0 m, 180–220 HP, 5.010 kg'],['Ruedas','4, medida 11,5/80-15']],
  img:true, pdf:'fichas/los-antonios-refinadoras-cc.pdf'},
-{s:'easycav-3d', l:2, m:'CANAMEK', n:'EasyCav Lite 3D', t:'Sistema de guiado 3D para excavadora',
- q:'Excavar a la cota, línea o talud de diseño viendo el balde en una tableta.',
- d:'Muestra en la cabina dónde está el balde frente a la profundidad, la línea o la pendiente que se busca. Combina un receptor RTK montado en el brazo, un sensor inalámbrico en el balde y cámaras que dibujan la línea de diseño sobre la imagen real del terreno. Evita estacas y revisiones constantes en canales, zanjas, taludes y caminos.',
- b:['Tres formas de trabajo: cota fija, línea recta y talud.','Realidad aumentada: la guía se ve sobre la imagen de la cámara.','Se puede pasar de una excavadora a otra, calibrando de nuevo.','Admite planos DWG, DXF, SHP, KML y XML con un módulo opcional.'],
- sp:[['Precisión','±3 cm, con el brazo a menos de 60° de la vertical'],['Pantalla','Tableta T10 con Android'],['Sensores','Receptor GNSS RTK con cámaras e IMU inalámbrica'],['Corrección','Base por radio UHF o red celular'],['Protección','Receptor IP68, IMU IP67, tableta IP66'],['Tipo','Solo guía: no mueve la hidráulica'],['Garantía','2 años del fabricante']],
- img:true, pdf:'https://canamek.com/products/canamek-easycav-lite-3d-excavator-guidance-system/'},
+{s:'easycav-3d', l:2, m:'CANAMEK', n:'EasyCav 3D', t:'Sistema de guiado 3D para excavadora, con opción para grader',
+ q:'Excavar y nivelar al perfil de diseño viendo la cota de trabajo en la cabina.',
+ d:'Muestra en una tableta la posición del balde frente al diseño, con el corte o relleno que falta. Combina dos antenas GNSS, que dan posición y dirección de la máquina, con sensores en el brazo y el balde. Evita estacas y revisiones constantes en canales, zanjas, taludes y caminos. Para grader (motoniveladora), CANAMEK ofrece el sistema Grader Pro, que ajusta la hoja en automático según el diseño.',
+ b:['Varios perfiles de balde guardados.','Corrección por base RTK propia o por internet (NTRIP/CORS).','Compatible con excavadoras de brazo giratorio y de triple pluma.','En grader: control 3D automático de la hoja con dos antenas GNSS.'],
+ sp:[['Máquinas','Excavadora (EasyCav 3D) y grader (Grader Pro)'],['Precisión en excavadora','±3 cm'],['Pantalla','Tableta táctil de 10,1" en cabina'],['Posicionamiento','Dos antenas GNSS'],['Sensores en excavadora','2 IMU, tercero opcional'],['Referencia','Receptor GNSS base o red RTK']],
+ img:true, fotos:[['img/tec/easycav-3d-excavadora.jpg','En excavadora'],['img/tec/easycav-3d-grader.jpg','En grader (motoniveladora)']],
+ pdf:[['EasyCav, versión actual','https://canamek.com/products/canamek-easycav-lite-3d-excavator-guidance-system/'],['Grader Pro','https://canamek.com/products/grader-pro/']]},
 {s:'allynav-egs101', l:2, m:'AllyNav', n:'EGS101', t:'Guía de rasante para excavadoras',
  q:'Abrir zanjas, canales y taludes a la cota correcta, sin topógrafo en el sitio.',
  d:'Sistema de guiado que indica en tiempo real la altura, la pendiente y la dirección del balde. El operador fija la cota con un toque, o marca los puntos A y B de una zanja, y la pantalla le muestra cuánto se desvía. Útil donde el operador no ve el fondo de la excavación.',

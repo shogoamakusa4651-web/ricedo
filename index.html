@@ -204,6 +204,7 @@ html.modal{overflow:hidden}
 .fx .sub{color:var(--soft);margin:2px 0 0}
 .fx .x{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:22px;line-height:1;cursor:pointer}
 .fx .im{background:var(--salvia);border-radius:16px;display:grid;place-items:center;min-height:200px;margin-bottom:22px}
+.fx .fotos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:-10px 0 22px}.fx .fotos figure{margin:0}.fx .fotos img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px}.fx .fotos figcaption{font-size:14px;font-weight:600;margin-top:6px}
 .fx .im img{display:block;max-width:100%;max-height:min(360px,42vh);object-fit:contain;border-radius:16px}
 .fx h3{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin:22px 0 10px;font-family:Poppins,sans-serif;font-weight:700}
 .fx .q{font-weight:700;font-size:18px;margin:0 0 6px}
@@ -554,7 +555,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 
 <a class="float wa" href="https://wa.me/18494046353?text=Hola%20RICEDO%2C%20quisiera%20informaci%C3%B3n." aria-label="Escríbanos por WhatsApp"><svg><use href="#wa"/></svg></a>
 
-<script src="data/tecnologias.js"></script>
+<script src="data/tecnologias.js?v=3"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -591,7 +592,7 @@ $('#sols').innerHTML=sols.map(([ic,t,p,l,v])=>`<article class="sol rv"><div clas
 const TEC=window.TEC||[],LIN=window.LINEAS||[],WA='18494046353';
 const linName=id=>(LIN.find(x=>x.id===id)||{}).n||'';
 const waLink=t=>`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
-const imgSrc=t=>typeof t.img==="string"?t.img:`img/tec/${t.s}.jpg`;
+const imgSrc=t=>typeof t.img==="string"?t.img:`img/tec/${t.s}.jpg${t.fotos?"?v=3":""}`;
 const pic=(t,cls)=>t.img?`<img src="${imgSrc(t)}" alt="${esc(t.m+' '+t.n)}"${cls?` class="${cls}"`:''} loading="lazy">`:`<b>${esc(t.m)}</b>`;
 let cur='all';
 /* sin tildes, pero la ñ se conserva: "caña" no debe traer "CANAMEK" */
@@ -620,7 +621,7 @@ const fillFicha=t=>{
   const pdf=docs.length?`<a class="btn line" href="${esc(docs[0][1])}" target="_blank" rel="noopener">Fuente del fabricante</a>`:`<a class="btn line" href="${waLink(`Hola RICEDO, ¿me pueden enviar la ficha técnica de ${t.m} ${t.n}?`)}" target="_blank" rel="noopener">Solicitar ficha técnica</a>`;
   const more=docs.length>1?`<p class="docs">Documentos del fabricante: ${docs.map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join(' · ')}</p>`:'';
   $('#fxBody').innerHTML=`<div class="hd"><div><div class="kick">${esc(t.m)} · ${esc(linName(t.l))}</div><h2 id="fxTitle">${esc(t.n)}</h2><p class="sub">${esc(t.t)}</p></div><button type="button" class="x" data-close aria-label="Cerrar ficha">×</button></div>
-<div class="im">${t.img?`<img src="${imgSrc(t)}" alt="${esc(t.m+' '+t.n)}">`:`<b>${esc(t.m)}<br>${esc(t.n)}</b>`}</div>
+<div class="im">${t.img?`<img src="${imgSrc(t)}" alt="${esc(t.m+' '+t.n)}">`:`<b>${esc(t.m)}<br>${esc(t.n)}</b>`}</div>${t.fotos?`<div class="fotos">${t.fotos.map(([u,c])=>`<figure><img src="${esc(u)}" alt="${esc(c)}"><figcaption>${esc(c)}</figcaption></figure>`).join('')}</div>`:''}
 <h3>Qué resuelve</h3><p class="q">${esc(t.q)}</p><p class="d">${esc(t.d)}</p>${t.b?`<ul>${t.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
 <h3>Especificaciones esenciales</h3><dl>${t.sp.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
 <div class="acts"><a class="btn wa" href="${waLink(`Hola RICEDO, quisiera cotizar: ${t.m} ${t.n}.`)}" target="_blank" rel="noopener">Cotizar por WhatsApp</a><button type="button" class="btn red" data-req="${t.s}">Enviar solicitud</button>${pdf}</div>${more}`;
