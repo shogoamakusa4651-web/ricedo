@@ -529,12 +529,13 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
         </div>
         <div class="f"><label for="mensaje">Cuéntenos su necesidad</label><textarea id="mensaje" name="mensaje" placeholder="Ej. Tengo problemas de encharcamiento en parte del lote y quiero nivelar antes de la próxima siembra."></textarea></div>
         <div class="f" style="margin-bottom:0"><label class="chk" for="acepto"><input type="checkbox" id="acepto" name="acepto"><span>Acepto que RICEDO me contacte por teléfono, WhatsApp o correo sobre mi solicitud.</span></label><span class="e" style="margin:-14px 0 14px"></span></div>
-        <button class="btn red" type="submit">Enviar solicitud</button>
-        <p class="demo">Versión de demostración: el envío al correo de RICEDO se activa al publicar el sitio.</p>
+        <button class="btn wa" type="submit">Enviar por WhatsApp</button>
+        <p class="demo">Se abrirá WhatsApp con su solicitud ya escrita. Solo tiene que pulsar enviar.</p>
       </form>
       <div class="ok" id="ok" hidden aria-live="polite">
-        <h3>¡Gracias! Recibimos su solicitud.</h3>
-        <p style="color:var(--soft)">Un asesor de RICEDO le contactará muy pronto. Así llegaría el aviso al correo de RICEDO:</p>
+        <h3>Falta un paso: envíe el mensaje</h3>
+        <p style="color:var(--soft)">Su solicitud está escrita en WhatsApp. Pulse enviar allí para que llegue a RICEDO. Si WhatsApp no se abrió, use este botón:</p>
+        <a class="btn wa" id="okWa" href="https://wa.me/18494046353" target="_blank" rel="noopener" style="margin-top:16px">Abrir WhatsApp</a>
         <div class="mail" id="mail"></div>
         <button class="btn ghost" type="button" id="again" style="margin-top:20px">Enviar otra solicitud</button>
       </div>
@@ -724,9 +725,11 @@ const check=()=>{const v=id=>$('#'+id).value.trim();let ok=true;
   ok=setErr('acepto',$('#acepto').checked?'':'Necesitamos su autorización para contactarle.')&&ok;
   return ok};
 form.addEventListener('submit',e=>{e.preventDefault();if(!check()){const f=form.querySelector('[data-err] input,[data-err] select');if(f)f.focus();return}
-  const d=Object.fromEntries(new FormData(form));const now=new Date();
+  const d=Object.fromEntries(new FormData(form));
   const rows=[['Nombre',`${d.nombre} ${d.apellido}`],['Teléfono',d.telefono],['Correo',d.correo],['Provincia',d.provincia||'No indicada'],['Cultivo',d.cultivo||'No indicado'],['Superficie',d.tareas?`${d.tareas} tareas`:'No indicada'],['Interés',d.interes],['Mensaje',d.mensaje||'Sin mensaje']];
-  $('#mail').innerHTML=`<header><span><b>Asunto:</b> Nueva solicitud web · ${esc(d.interes)} · ${esc(d.nombre)} ${esc(d.apellido)}</span><span style="color:var(--soft);font-size:14px">Recibido ${esc(now.toLocaleString('es-DO',{dateStyle:'medium',timeStyle:'short'}))} desde el sitio web</span></header><dl>${rows.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`;
+  $('#mail').innerHTML=`<header><b>Su solicitud</b></header><dl>${rows.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`;
+  const url=waLink('Hola RICEDO, quiero hacer una solicitud desde la página web.\n\n'+rows.map(([k,v])=>`*${k}:* ${v}`).join('\n'));
+  $('#okWa').href=url;const win=window.open(url,'_blank');if(win)win.opener=null;
   form.hidden=true;$('#ok').hidden=false;$('#ok').scrollIntoView({block:'start'})});
 form.addEventListener('input',e=>{const f=e.target.closest('.f');if(f&&f.dataset.err!==undefined)check()});
 /* ---------- reveal + counters ---------- */
