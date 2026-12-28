@@ -1,0 +1,11 @@
+{
+  "hosting": {
+    "site": "ricedo",
+    "public": ".",
+    "ignore": ["firebase.json", "**/.*", "**/.*/**", ".git/**", ".firebase/**", "README.md", "**/node_modules/**"],
+    "headers": [
+      { "source": "**/*.@(jpg|jpeg|png|webp|svg|pdf|ico|woff2)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400" }] },
+      { "source": "**/*.@(html|js)", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] }
+    ]
+  }
+}
