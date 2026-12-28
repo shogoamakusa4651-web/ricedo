@@ -321,7 +321,10 @@ textarea{min-height:100px;resize:vertical}
 form .btn{width:100%}
 .demo{font-size:13px;color:var(--soft);text-align:center;margin-top:12px}
 .ok[hidden],form[hidden]{display:none}
-.ok h3{font-size:28px;margin-bottom:8px}
+.fx .acts .btn{text-align:center;padding-inline:12px}
+.ok{scroll-margin-top:88px}
+.envio{display:flex;flex-wrap:wrap;gap:12px}
+.ok .btn{justify-content:center;text-align:center}.ok h3{font-size:28px;margin-bottom:8px}
 .mail{margin-top:20px;border:1px solid var(--line);border-radius:16px;overflow:hidden;font-size:15px}
 .mail header{background:var(--panel);padding:14px 16px;display:grid;gap:4px}
 .mail dl{margin:0;padding:14px 16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px}
@@ -506,6 +509,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
       <div class="ways">
         <a href="https://wa.me/18494046353?text=Hola%20RICEDO%2C%20quisiera%20informaci%C3%B3n." id="waLink"><svg><use href="#wa"/></svg><span>WhatsApp +1 849-404-6353<small>Respuesta directa de un asesor</small></span></a>
         <a href="tel:+18494046353"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg><span>Llamar al +1 849-404-6353<small>Hable directo con RICEDO</small></span></a>
+        <a href="mailto:ricedocompany@gmail.com?subject=Consulta%20desde%20la%20p%C3%A1gina%20web"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span style="min-width:0;overflow-wrap:anywhere">ricedocompany@gmail.com<small>Escríbanos por correo electrónico</small></span></a>
         <a href="https://www.instagram.com/ricedocompany/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span>@ricedocompany<small>Proyectos y novedades en Instagram</small></span></a>
         <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>República Dominicana<small>Visitas técnicas a finca en todo el país</small></span></div>
       </div>
@@ -530,13 +534,13 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
         </div>
         <div class="f"><label for="mensaje">Cuéntenos su necesidad</label><textarea id="mensaje" name="mensaje" placeholder="Ej. Tengo problemas de encharcamiento en parte del lote y quiero nivelar antes de la próxima siembra."></textarea></div>
         <div class="f" style="margin-bottom:0"><label class="chk" for="acepto"><input type="checkbox" id="acepto" name="acepto"><span>Acepto que RICEDO me contacte por teléfono, WhatsApp o correo sobre mi solicitud.</span></label><span class="e" style="margin:-14px 0 14px"></span></div>
-        <button class="btn wa" type="submit">Enviar por WhatsApp</button>
-        <p class="demo">Se abrirá WhatsApp con su solicitud ya escrita. Solo tiene que pulsar enviar.</p>
+        <div class="envio"><button class="btn wa" type="submit" value="wa">Enviar por WhatsApp</button><button class="btn line" type="submit" value="mail">Enviar por correo</button></div>
+        <p class="demo">Se abrirá WhatsApp o su correo con la solicitud ya escrita. Solo tiene que pulsar enviar.</p>
       </form>
       <div class="ok" id="ok" hidden aria-live="polite">
         <h3>Falta un paso: envíe el mensaje</h3>
-        <p style="color:var(--soft)">Su solicitud está escrita en WhatsApp. Pulse enviar allí para que llegue a RICEDO. Si WhatsApp no se abrió, use este botón:</p>
-        <a class="btn wa" id="okWa" href="https://wa.me/18494046353" target="_blank" rel="noopener" style="margin-top:16px">Abrir WhatsApp</a>
+        <p style="color:var(--soft)">Su solicitud ya está escrita en <span id="okVia">WhatsApp</span>. Pulse enviar allí para que llegue a RICEDO. Si no se abrió, use uno de estos botones o escriba a <b style="overflow-wrap:anywhere">ricedocompany@gmail.com</b>:</p>
+        <div class="envio" style="margin-top:16px"><a class="btn wa" id="okWa" href="https://wa.me/18494046353" target="_blank" rel="noopener">Abrir WhatsApp</a><a class="btn line" id="okMail" href="mailto:ricedocompany@gmail.com">Abrir correo</a></div>
         <div class="mail" id="mail"></div>
         <button class="btn ghost" type="button" id="again" style="margin-top:20px">Enviar otra solicitud</button>
       </div>
@@ -547,7 +551,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 
 <footer class="band" style="padding-block:40px">
   <div class="wrap">
-    <div><a class="logo" href="#inicio" aria-label="RICEDO, inicio"><img src="img/logo-ricedo-blanco.svg?v=2" alt="" width="879" height="171"></a><p style="margin-top:10px">Soluciones agrícolas de precisión · Distribuidor autorizado AgriCien</p><p><a href="tel:+18494046353">+1 849-404-6353</a></p></div>
+    <div><a class="logo" href="#inicio" aria-label="RICEDO, inicio"><img src="img/logo-ricedo-blanco.svg?v=2" alt="" width="879" height="171"></a><p style="margin-top:10px">Soluciones agrícolas de precisión · Distribuidor autorizado AgriCien</p><p><a href="tel:+18494046353">+1 849-404-6353</a></p><p><a href="mailto:ricedocompany@gmail.com">ricedocompany@gmail.com</a></p></div>
     <nav aria-label="Pie de página"><a href="#soluciones">Soluciones</a><a href="#tecnologia">Tecnología</a><a href="#servicios">Servicios</a><a href="#contacto">Contacto</a><a href="https://www.instagram.com/ricedocompany/">Instagram</a></nav>
     <p style="width:100%;font-size:14px">© 2026 RICEDO. Marcas y nombres de productos pertenecen a sus respectivos fabricantes.</p>
   </div>
@@ -589,7 +593,7 @@ const sols=[
 $('#sols').innerHTML=sols.map(([ic,t,p,l,v])=>`<article class="sol rv"><div class="ph"><img src="img/${solPh[ic][0]}-md.jpg" style="object-position:50% ${solPh[ic][1]}%" alt="" loading="lazy"></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icon[ic]}</svg><h3>${t}</h3><p>${p}</p><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul><button type="button" data-int="${v}">Consultar esta solución →</button></article>`).join('');
 
 /* ---------- catalogue (datos en data/tecnologias.js) ---------- */
-const TEC=window.TEC||[],LIN=window.LINEAS||[],WA='18494046353';
+const TEC=window.TEC||[],LIN=window.LINEAS||[],WA='18494046353',MAIL='ricedocompany@gmail.com';
 const linName=id=>(LIN.find(x=>x.id===id)||{}).n||'';
 const waLink=t=>`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
 const imgSrc=t=>typeof t.img==="string"?t.img:`img/tec/${t.s}.jpg${t.fotos?"?v=3":""}`;
@@ -618,7 +622,7 @@ drawCat();
 const fx=$('#ficha');let lastFocus=null;
 const fillFicha=t=>{
   const docs=!t.pdf?[]:Array.isArray(t.pdf)?t.pdf:[['',t.pdf]];
-  const pdf=docs.length?`<a class="btn line" href="${esc(docs[0][1])}" target="_blank" rel="noopener">Fuente del fabricante</a>`:`<a class="btn line" href="${waLink(`Hola RICEDO, ¿me pueden enviar la ficha técnica de ${t.m} ${t.n}?`)}" target="_blank" rel="noopener">Solicitar ficha técnica</a>`;
+  const pdf=docs.length?`<a class="btn line" href="${esc(docs[0][1])}" target="_blank" rel="noopener">Información del fabricante</a>`:`<a class="btn line" href="${waLink(`Hola RICEDO, ¿me pueden enviar la ficha técnica de ${t.m} ${t.n}?`)}" target="_blank" rel="noopener">Solicitar ficha técnica</a>`;
   const more=docs.length>1?`<p class="docs">Documentos del fabricante: ${docs.map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join(' · ')}</p>`:'';
   $('#fxBody').innerHTML=`<div class="hd"><div><div class="kick">${esc(t.m)} · ${esc(linName(t.l))}</div><h2 id="fxTitle">${esc(t.n)}</h2><p class="sub">${esc(t.t)}</p></div><button type="button" class="x" data-close aria-label="Cerrar ficha">×</button></div>
 <div class="im">${t.img?`<img src="${imgSrc(t)}" alt="${esc(t.m+' '+t.n)}">`:`<b>${esc(t.m)}<br>${esc(t.n)}</b>`}</div>${t.fotos?`<div class="fotos">${t.fotos.map(([u,c])=>`<figure><img src="${esc(u)}" alt="${esc(c)}"><figcaption>${esc(c)}</figcaption></figure>`).join('')}</div>`:''}
@@ -730,8 +734,11 @@ form.addEventListener('submit',e=>{e.preventDefault();if(!check()){const f=form.
   const rows=[['Nombre',`${d.nombre} ${d.apellido}`],['Teléfono',d.telefono],['Correo',d.correo],['Provincia',d.provincia||'No indicada'],['Cultivo',d.cultivo||'No indicado'],['Superficie',d.tareas?`${d.tareas} tareas`:'No indicada'],['Interés',d.interes],['Mensaje',d.mensaje||'Sin mensaje']];
   $('#mail').innerHTML=`<header><b>Su solicitud</b></header><dl>${rows.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`;
   const url=waLink('Hola RICEDO, quiero hacer una solicitud desde la página web.\n\n'+rows.map(([k,v])=>`*${k}:* ${v}`).join('\n'));
-  $('#okWa').href=url;const win=window.open(url,'_blank');if(win)win.opener=null;
-  form.hidden=true;$('#ok').hidden=false;$('#ok').scrollIntoView({block:'start'})});
+  const mail=`mailto:${MAIL}?subject=${encodeURIComponent(`Solicitud web: ${d.interes} - ${d.nombre} ${d.apellido}`)}&body=${encodeURIComponent('Hola RICEDO, quiero hacer una solicitud desde la página web.\r\n\r\n'+rows.map(([k,v])=>`${k}: ${v}`).join('\r\n'))}`;
+  const porCorreo=e.submitter?.value==='mail';
+  $('#okWa').href=url;$('#okMail').href=mail;$('#okVia').textContent=porCorreo?'su correo':'WhatsApp';
+  if(porCorreo)$('#okMail').click();else{const win=window.open(url,'_blank');if(win)win.opener=null}
+  form.hidden=true;$('#ok').hidden=false;$('#ok').scrollIntoView({block:'start',behavior:'instant'})});
 form.addEventListener('input',e=>{const f=e.target.closest('.f');if(f&&f.dataset.err!==undefined)check()});
 /* ---------- reveal + counters ---------- */
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
