@@ -737,10 +737,11 @@ const check=()=>{const v=id=>$('#'+id).value.trim();let ok=true;
   return ok};
 form.addEventListener('submit',e=>{e.preventDefault();if(!check()){const f=form.querySelector('[data-err] input,[data-err] select');if(f)f.focus();return}
   const d=Object.fromEntries(new FormData(form));
-  const rows=[['Nombre',`${d.nombre} ${d.apellido}`],['Teléfono',d.telefono],['Correo',d.correo],['Provincia',d.provincia||'No indicada'],['Cultivo',d.cultivo||'No indicado'],['Superficie',d.tareas?`${d.tareas} tareas`:'No indicada'],['Interés',d.interes],['Mensaje',d.mensaje||'Sin mensaje']];
+  const rows=[['Interés',d.interes],['Cultivo',d.cultivo],['Superficie',d.tareas&&`${d.tareas} tareas`],['Provincia',d.provincia],['Mensaje',d.mensaje.trim()],['Nombre',`${d.nombre.trim()} ${d.apellido.trim()}`],['Teléfono',d.telefono],['Correo',d.correo]].filter(r=>r[1]);
+  const saludo='Hola, RICEDO. Les escribo desde su página ricedo.web.app porque me interesa saber más sobre lo siguiente:';
   $('#mail').innerHTML=`<header><b>Su solicitud</b></header><dl>${rows.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`;
-  const url=waLink('Hola RICEDO, quiero hacer una solicitud desde la página web.\n\n'+rows.map(([k,v])=>`*${k}:* ${v}`).join('\n'));
-  const mail=mailLink(`Solicitud web: ${d.interes} - ${d.nombre} ${d.apellido}`,'Hola RICEDO, quiero hacer una solicitud desde la página web.\r\n\r\n'+rows.map(([k,v])=>`${k}: ${v}`).join('\r\n'));
+  const url=waLink(saludo+'\n\n'+rows.map(([k,v])=>`*${k}:* ${v}`).join('\n')+'\n\nQuedo a la espera de su respuesta. ¡Gracias!');
+  const mail=mailLink(`Solicitud web: ${d.interes} - ${d.nombre} ${d.apellido}`,saludo+'\r\n\r\n'+rows.map(([k,v])=>`${k}: ${v}`).join('\r\n')+'\r\n\r\nQuedo a la espera de su respuesta. ¡Gracias!');
   const porCorreo=e.submitter?.value==='mail';
   $('#okWa').href=url;$('#okMail').href=mail;$('#okVia').textContent=porCorreo?(MOVIL?'su correo':'Gmail'):'WhatsApp';
   if(porCorreo&&MOVIL)location.href=mail;else{const win=window.open(porCorreo?mail:url,'_blank');if(win)win.opener=null}
